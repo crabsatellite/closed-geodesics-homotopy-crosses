@@ -1,43 +1,62 @@
 {
   "schema_version": 1,
-  "receipt_id": "closed-geodesics-homotopy-crosses-reference-gated",
-  "trust_mode": "deterministic-command",
-  "attestation_class": "current-only",
-  "receipt_path": "closed-geodesics-refgated-receipt.json",
-  "input_globs": [
-    "HomotopyCrossCarriers.lean",
-    "HomotopyCrossCriticalBands.lean",
-    "HomotopyCrossDegreeCompensation.lean",
-    "HomotopyCrossFreeLoopAndEquivariant.lean",
-    "HomotopyCrossGateStatements.lean",
-    "HomotopyCrossReferenceGate.lean",
-    "closed-geodesics-reference-gates.json",
-    "closed-geodesics-reference-gate-evidence.json",
-    "lean-toolchain",
-    "lakefile.toml",
-    "lake-manifest.json",
-    "closed-geodesics-kernel-check.py"
-  ],
-  "bind_git_head": true,
-  "command": {
-    "argv": ["python", "-B", "closed-geodesics-kernel-check.py", "--mode", "reference-gated"],
-    "cwd": ".",
-    "required_output_tokens": [
-      "reference_gate_verified=RG-CLIVIO-2025V1-COR-4-5-GH-NATURALITY",
-      "reference_gate_verified=RG-CDZ-2026V2-MODEL-COHOMOLOGY-AND-BOREL",
-      "reference_gate_verified=RG-CDZ-2026V2-PROP-2-8-CUT-OPERATORS",
-      "reference_gate_verified=RG-BMW-2026-GAFA-THM-4-1-FIXED-DEGREE-FILLING",
-      "reference_gate_verified=RG-CDZ-2026V2-THM-3-3-GOOD-COVER-BRIDGE",
-      "reference_gate_verified=RG-CDZ-2026V2-THM-6-1-FINITE-PRIME-CRITERION",
-      "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCROSS_refGated",
-      "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopySphere_refGated",
-      "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_standardSphere_refGated",
-      "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyComplexProj_refGated",
-      "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyQuaternionicProj_refGated",
-      "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCayleyPlane_refGated",
-      "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_mod2HomologySphere_refGated",
-      "closed_geodesics_refgated_fresh_replay=passed"
+  "status": "retired",
+  "attestation_class": "historical-only",
+  "geometric_proof_effect": false,
+  "prior_git_head": "eac1db68ff0b2e90be70ebabca8433b7e8ae754e",
+  "prior_policy_file_sha256": "867ab041df3080bc6fe313a4c5f1e7ae832cbe58193bad0098698c8cee307d8d",
+  "prior_policy": {
+    "schema_version": 1,
+    "receipt_id": "closed-geodesics-homotopy-crosses-reference-gated",
+    "trust_mode": "deterministic-command",
+    "attestation_class": "current-only",
+    "receipt_path": "closed-geodesics-refgated-receipt.json",
+    "input_globs": [
+      "HomotopyCrossCarriers.lean",
+      "HomotopyCrossCriticalBands.lean",
+      "HomotopyCrossDegreeCompensation.lean",
+      "HomotopyCrossFreeLoopAndEquivariant.lean",
+      "HomotopyCrossGateStatements.lean",
+      "HomotopyCrossReferenceGate.lean",
+      "closed-geodesics-reference-gates.json",
+      "closed-geodesics-reference-gate-evidence.json",
+      "lean-toolchain",
+      "lakefile.toml",
+      "lake-manifest.json",
+      "closed-geodesics-kernel-check.py"
     ],
-    "forbidden_output_tokens": ["sorryAx", "uses 'sorry'", "leanchecker found a problem", "error:"]
+    "bind_git_head": true,
+    "command": {
+      "argv": [
+        "python",
+        "-B",
+        "closed-geodesics-kernel-check.py",
+        "--mode",
+        "reference-gated"
+      ],
+      "cwd": ".",
+      "required_output_tokens": [
+        "reference_gate_verified=RG-CLIVIO-2025V1-COR-4-5-GH-NATURALITY",
+        "reference_gate_verified=RG-CDZ-2026V2-MODEL-COHOMOLOGY-AND-BOREL",
+        "reference_gate_verified=RG-CDZ-2026V2-PROP-2-8-CUT-OPERATORS",
+        "reference_gate_verified=RG-BMW-2026-GAFA-THM-4-1-FIXED-DEGREE-FILLING",
+        "reference_gate_verified=RG-CDZ-2026V2-THM-3-3-GOOD-COVER-BRIDGE",
+        "reference_gate_verified=RG-CDZ-2026V2-THM-6-1-FINITE-PRIME-CRITERION",
+        "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCROSS_refGated",
+        "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopySphere_refGated",
+        "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_standardSphere_refGated",
+        "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyComplexProj_refGated",
+        "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyQuaternionicProj_refGated",
+        "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCayleyPlane_refGated",
+        "audited=HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_mod2HomologySphere_refGated",
+        "closed_geodesics_refgated_fresh_replay=passed"
+      ],
+      "forbidden_output_tokens": [
+        "sorryAx",
+        "uses 'sorry'",
+        "leanchecker found a problem",
+        "error:"
+      ]
+    }
   }
 }

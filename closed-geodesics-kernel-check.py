@@ -1,4 +1,4 @@
-"""Replay Homotopy CROSSes closed-geodesic endpoints from source and run `leanchecker --fresh`."""
+"""Replay audited closed-geodesic components from source and run `leanchecker --fresh`."""
 
 import argparse
 import hashlib
@@ -22,40 +22,11 @@ KERNEL_ONLY_MODULES = (
     "HomotopyCrossCriticalBands",
     "HomotopyCrossDegreeCompensation",
     "HomotopyCrossFreeLoopAndEquivariant",
-    "HomotopyCrossGateStatements",
-)
-KERNEL_ONLY_CHECK_ROOTS = (
-    "HomotopyCrossGateStatements",
 )
 
-REFGATED_MODULES = KERNEL_ONLY_MODULES + ("HomotopyCrossReferenceGate",)
-REFGATED_CHECK_ROOTS = ("HomotopyCrossReferenceGate",)
-REFGATED_ENDPOINTS = (
-    "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCROSS_refGated",
-    "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopySphere_refGated",
-    "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_standardSphere_refGated",
-    "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyComplexProj_refGated",
-    "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyQuaternionicProj_refGated",
-    "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCayleyPlane_refGated",
-    "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_mod2HomologySphere_refGated",
-)
-STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-REFGATED_GATE_AXIOMS = {
-    "HomotopyCrossReferenceGate.rg_clivio_cor45_gh_naturality",
-    "HomotopyCrossReferenceGate.rg_cdz_model_cohomology_and_borel",
-    "HomotopyCrossReferenceGate.rg_cdz_prop28_target_cut",
-    "HomotopyCrossReferenceGate.rg_bmw_thm41_fixed_degree_filling",
-    "HomotopyCrossReferenceGate.rg_cdz_thm33_good_cover_bridge",
-    "HomotopyCrossReferenceGate.rg_cdz_thm61_finite_prime_criterion",
-}
-REFGATED_ALLOWED_AXIOMS = STANDARD_AXIOMS | REFGATED_GATE_AXIOMS
-GATE_IDS = (
-    "RG-CLIVIO-2025V1-COR-4-5-GH-NATURALITY",
-    "RG-CDZ-2026V2-MODEL-COHOMOLOGY-AND-BOREL",
-    "RG-CDZ-2026V2-PROP-2-8-CUT-OPERATORS",
-    "RG-BMW-2026-GAFA-THM-4-1-FIXED-DEGREE-FILLING",
-    "RG-CDZ-2026V2-THM-3-3-GOOD-COVER-BRIDGE",
-    "RG-CDZ-2026V2-THM-6-1-FINITE-PRIME-CRITERION",
+KERNEL_ONLY_CHECK_ROOTS = (
+    "HomotopyCrossDegreeCompensation",
+    "HomotopyCrossFreeLoopAndEquivariant",
 )
 
 
@@ -122,10 +93,9 @@ def check_lease(policy_filename: str) -> dict:
 
 
 def compile_and_collect_axioms(
-    lean: Path, env: dict[str, str], build_dir: Path, modules: tuple[str, ...]
+    lean: Path, env: dict[str, str], build_dir: Path, endpoints: list[str]
 ) -> dict[str, set[str]]:
-    outputs = []
-    for module in modules:
+    for module in KERNEL_ONLY_MODULES:
         output = build_dir / f"{module}.olean"
         result = subprocess.run(
             [str(lean), "--trust=0", f"--root={PROJECT}", "-o", str(output), f"{module}.lean"],
@@ -139,48 +109,31 @@ def compile_and_collect_axioms(
             timeout=240,
         )
         print(result.stdout, end="", flush=True)
-        outputs.append(result.stdout)
 
-    combined = "\n".join(outputs)
+    audit_path = build_dir / "ClosedGeodesicsAxiomAudit.lean"
+    audit_lines = [f"import {module}" for module in KERNEL_ONLY_MODULES]
+    audit_lines.extend(f"#print axioms {endpoint}" for endpoint in endpoints)
+    audit_path.write_text("\n".join(audit_lines) + "\n", encoding="utf-8")
+    audit = subprocess.run(
+        [str(lean), "--trust=0", f"--root={build_dir}", str(audit_path)],
+        cwd=PROJECT,
+        env=env,
+        check=True,
+        text=True,
+        encoding="utf-8",
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        timeout=240,
+    )
+    print(audit.stdout, end="", flush=True)
     collected: dict[str, set[str]] = {}
     for name, axioms in re.findall(
-        r"'([^']+)' depends on axioms: \[([^\]]+)\]", combined
+        r"'([^']+)' depends on axioms: \[([^\]]+)\]", audit.stdout
     ):
         collected[name] = {axiom.strip() for axiom in axioms.split(",") if axiom.strip()}
-    for name in re.findall(r"'([^']+)' does not depend on any axioms", combined):
+    for name in re.findall(r"'([^']+)' does not depend on any axioms", audit.stdout):
         collected[name] = set()
     return collected
-
-
-def verify_reference_gate_metadata() -> None:
-    gates_doc = json.loads(
-        (PROJECT / "closed-geodesics-reference-gates.json").read_text(encoding="utf-8")
-    )
-    ev_doc = json.loads(
-        (PROJECT / "closed-geodesics-reference-gate-evidence.json").read_text(encoding="utf-8")
-    )
-
-    gate_map = {g["id"]: g for g in gates_doc["gates"]}
-    ev_map = {r["gate_id"]: r for r in ev_doc["receipts"]}
-    if set(gate_map.keys()) != set(GATE_IDS) or set(ev_map.keys()) != set(GATE_IDS):
-        raise RuntimeError("reference gate ID set mismatch")
-
-    for gate_id in GATE_IDS:
-        gate = gate_map[gate_id]
-        receipt = ev_map[gate_id]
-        if gate.get("status") != "active":
-            raise RuntimeError(f"active reference gate {gate_id} missing")
-        if receipt.get("review", {}).get("status") != "verified":
-            raise RuntimeError(f"verified evidence receipt for {gate_id} missing")
-        stmt_path = PROJECT / gate["statement_file"]
-        actual_sha = sha256_file(stmt_path)
-        if actual_sha != gate["statement_sha256"]:
-            raise RuntimeError(f"statement_sha256 mismatch for {gate_id} in gates JSON")
-        if actual_sha != receipt["formalization"]["statement_sha256"]:
-            raise RuntimeError(f"statement_sha256 mismatch for {gate_id} in evidence JSON")
-        if gate.get("lean_declaration") not in REFGATED_GATE_AXIOMS:
-            raise RuntimeError(f"unexpected lean_declaration for {gate_id}: {gate.get('lean_declaration')}")
-        print(f"reference_gate_verified={gate_id}", flush=True)
 
 
 def run_fresh_checker(checker: Path, env: dict[str, str], roots: tuple[str, ...]) -> None:
@@ -202,8 +155,9 @@ def verify_kernel_only() -> None:
     with tempfile.TemporaryDirectory(prefix="closed_geodesics_kernel_") as tmp:
         build_dir = Path(tmp)
         lean, checker, env = verify_environment(build_dir)
-        audited = compile_and_collect_axioms(lean, env, build_dir, KERNEL_ONLY_MODULES)
-        for endpoint in contract["endpoint_declarations"]:
+        endpoints = contract["endpoint_declarations"]
+        audited = compile_and_collect_axioms(lean, env, build_dir, endpoints)
+        for endpoint in endpoints:
             if endpoint not in audited or not audited[endpoint].issubset(allowed_axioms):
                 raise RuntimeError(
                     f"unexpected axiom inventory for {endpoint}: {audited.get(endpoint)}"
@@ -213,37 +167,18 @@ def verify_kernel_only() -> None:
         print("closed_geodesics_fresh_kernel_replay=passed", flush=True)
 
 
-def verify_reference_gated() -> None:
-    check_lease("closed-geodesics-refgated-policy.json")
-    verify_reference_gate_metadata()
-
-    with tempfile.TemporaryDirectory(prefix="closed_geodesics_refgated_") as tmp:
-        build_dir = Path(tmp)
-        lean, checker, env = verify_environment(build_dir)
-        audited = compile_and_collect_axioms(lean, env, build_dir, REFGATED_MODULES)
-        for endpoint in REFGATED_ENDPOINTS:
-            if endpoint not in audited or audited[endpoint] != REFGATED_ALLOWED_AXIOMS:
-                raise RuntimeError(
-                    f"unexpected axiom inventory for {endpoint}: {audited.get(endpoint)}"
-                )
-            print(f"audited={endpoint}", flush=True)
-        run_fresh_checker(checker, env, REFGATED_CHECK_ROOTS)
-        print("closed_geodesics_refgated_fresh_replay=passed", flush=True)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--mode",
         choices=("kernel-only", "reference-gated"),
         default="kernel-only",
-        help="Verification slice to compile and replay.",
+        help="Kernel-only component replay. The former reference-gated mode is retired.",
     )
     args = parser.parse_args()
-    if args.mode == "kernel-only":
-        verify_kernel_only()
-    else:
-        verify_reference_gated()
+    if args.mode == "reference-gated":
+        parser.error("reference-gated is retired and historical-only")
+    verify_kernel_only()
 
 
 if __name__ == "__main__":

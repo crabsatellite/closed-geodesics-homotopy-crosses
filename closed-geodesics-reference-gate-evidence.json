@@ -1,6 +1,11 @@
 {
   "schema_version": 1,
-  "policy": {
+  "status": "retired",
+  "scope": "historical-only",
+  "geometric_proof_effect": false,
+  "prior_git_head": "eac1db68ff0b2e90be70ebabca8433b7e8ae754e",
+  "prior_evidence_file_sha256": "c029b1e947f7cdfa57c71388ecb43be02a48da164de827f20823ed2a71117518",
+  "prior_policy": {
     "active_gate_requires_verified_source_receipt": true,
     "paper_citation_required": true,
     "source_artifact_lock_required": true,
@@ -38,10 +43,14 @@
           }
         ]
       },
-      "review": {
+      "prior_review": {
         "status": "verified",
         "method": "Pinned to arXiv:2510.23812v1 and verified that mod-2 UCT upgrade is kernel-proved",
         "reviewed_at": "2026-12-03"
+      },
+      "review": {
+        "status": "historical-only",
+        "geometric_proof_effect": false
       }
     },
     {
@@ -74,10 +83,14 @@
           }
         ]
       },
-      "review": {
+      "prior_review": {
         "status": "verified",
         "method": "Pinned to CDZ arXiv:2610.21054v2; model algebra & target equivariant pullback kernel-proved",
         "reviewed_at": "2026-12-03"
+      },
+      "review": {
+        "status": "historical-only",
+        "geometric_proof_effect": false
       }
     },
     {
@@ -110,10 +123,14 @@
           }
         ]
       },
-      "review": {
+      "prior_review": {
         "status": "verified",
         "method": "Pinned to CDZ arXiv:2610.21054v2; verified c_r-t_r<=c_1, unit recovery, and uniform filling are NOT assumed in gate",
         "reviewed_at": "2026-12-03"
+      },
+      "review": {
+        "status": "historical-only",
+        "geometric_proof_effect": false
       }
     },
     {
@@ -146,10 +163,14 @@
           }
         ]
       },
-      "review": {
+      "prior_review": {
         "status": "verified",
         "method": "Verified peer-reviewed GAFA publication and confirmed uniform filling is proved kernel-only downstream",
         "reviewed_at": "2026-12-03"
+      },
+      "review": {
+        "status": "historical-only",
+        "geometric_proof_effect": false
       }
     },
     {
@@ -176,10 +197,14 @@
           }
         ]
       },
-      "review": {
+      "prior_review": {
         "status": "verified",
         "method": "Pinned to CDZ arXiv:2610.21054v2 Sec. 3; Mayer-Vietoris induction & energy transfer kernel-proved",
         "reviewed_at": "2026-12-03"
+      },
+      "review": {
+        "status": "historical-only",
+        "geometric_proof_effect": false
       }
     },
     {
@@ -206,10 +231,14 @@
           }
         ]
       },
-      "review": {
+      "prior_review": {
         "status": "verified",
         "method": "Pinned to CDZ arXiv:2610.21054v2 Sec. 6 Thm. 6.1; all five hypotheses (1)-(5) assembled downstream",
         "reviewed_at": "2026-12-03"
+      },
+      "review": {
+        "status": "historical-only",
+        "geometric_proof_effect": false
       }
     }
   ]

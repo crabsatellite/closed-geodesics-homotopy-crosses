@@ -1,6 +1,11 @@
 {
   "schema_version": 1,
-  "policy": {
+  "status": "retired",
+  "scope": "historical-only",
+  "geometric_proof_effect": false,
+  "prior_git_head": "eac1db68ff0b2e90be70ebabca8433b7e8ae754e",
+  "prior_manifest_file_sha256": "d65912f0dcadb20c9ab898ef393477ea72db4c4aafcb5fd3a1690d0dbdc3353e",
+  "prior_policy": {
     "paper_citation_required": true,
     "published_external_results_allowed": true,
     "standard_reference_results_allowed": true,
@@ -28,7 +33,7 @@
       "statement_file": "HomotopyCrossGateStatements.lean",
       "lean_declaration": "HomotopyCrossReferenceGate.rg_clivio_cor45_gh_naturality",
       "statement_declaration": "HomotopyCrossGeodesics.ClivioCor45GhNaturalityStatement",
-      "status": "active",
+      "status": "retired",
       "source_url": "https://arxiv.org/html/2510.23812v1#S4.ThmProp5",
       "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
       "consumers": [
@@ -41,7 +46,10 @@
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCayleyPlane_refGated",
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_mod2HomologySphere_refGated"
       ],
-      "consumed_for": "integral avoiding-stick and relative GH coproduct naturality on degree-+1 map f : M -> P, upgraded kernel-only to mod-2 cohomology naturality via UCT lifting"
+      "consumed_for": "integral avoiding-stick and relative GH coproduct naturality on degree-+1 map f : M -> P, upgraded kernel-only to mod-2 cohomology naturality via UCT lifting",
+      "prior_status": "active",
+      "scope": "historical-only",
+      "geometric_proof_effect": false
     },
     {
       "id": "RG-CDZ-2026V2-MODEL-COHOMOLOGY-AND-BOREL",
@@ -54,7 +62,7 @@
       "statement_file": "HomotopyCrossGateStatements.lean",
       "lean_declaration": "HomotopyCrossReferenceGate.rg_cdz_model_cohomology_and_borel",
       "statement_declaration": "HomotopyCrossGeodesics.CdzModelCohomologyAndBorelStatement",
-      "status": "active",
+      "status": "retired",
       "source_url": "https://arxiv.org/html/2610.21054v2#S5.Thmtheorem1",
       "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
       "consumers": [
@@ -67,7 +75,10 @@
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCayleyPlane_refGated",
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_mod2HomologySphere_refGated"
       ],
-      "consumed_for": "standard CROSS model relative Borel cohomology decomposition and unfiltered H*(BGamma)-linear comparison isomorphism"
+      "consumed_for": "standard CROSS model relative Borel cohomology decomposition and unfiltered H*(BGamma)-linear comparison isomorphism",
+      "prior_status": "active",
+      "scope": "historical-only",
+      "geometric_proof_effect": false
     },
     {
       "id": "RG-CDZ-2026V2-PROP-2-8-CUT-OPERATORS",
@@ -80,7 +91,7 @@
       "statement_file": "HomotopyCrossGateStatements.lean",
       "lean_declaration": "HomotopyCrossReferenceGate.rg_cdz_prop28_target_cut",
       "statement_declaration": "HomotopyCrossGeodesics.CdzProp28TargetCutStatement",
-      "status": "active",
+      "status": "retired",
       "source_url": "https://arxiv.org/html/2610.21054v2#S2.Thmtheorem8",
       "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
       "consumers": [
@@ -93,7 +104,10 @@
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCayleyPlane_refGated",
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_mod2HomologySphere_refGated"
       ],
-      "consumed_for": "strong H^1 loop complex, finite-diagram cut-square packages, cap brackets, and polygonal lower bound on target metric (excluding uniform filling, unit recovery, and c_r - t_r <= c_1)"
+      "consumed_for": "strong H^1 loop complex, finite-diagram cut-square packages, cap brackets, and polygonal lower bound on target metric (excluding uniform filling, unit recovery, and c_r - t_r <= c_1)",
+      "prior_status": "active",
+      "scope": "historical-only",
+      "geometric_proof_effect": false
     },
     {
       "id": "RG-BMW-2026-GAFA-THM-4-1-FIXED-DEGREE-FILLING",
@@ -106,7 +120,7 @@
       "statement_file": "HomotopyCrossGateStatements.lean",
       "lean_declaration": "HomotopyCrossReferenceGate.rg_bmw_thm41_fixed_degree_filling",
       "statement_declaration": "HomotopyCrossGeodesics.BmwThm41FixedDegreeFillingStatement",
-      "status": "active",
+      "status": "retired",
       "source_url": "https://link.springer.com/article/10.1007/s00039-026-00752-2",
       "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
       "consumers": [
@@ -119,7 +133,10 @@
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCayleyPlane_refGated",
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_mod2HomologySphere_refGated"
       ],
-      "consumed_for": "fixed-degree quantitative filling constant C_b ONLY for 0 <= b < nu (degree-independent uniform filling D_ell is proved kernel-only)"
+      "consumed_for": "fixed-degree quantitative filling constant C_b ONLY for 0 <= b < nu (degree-independent uniform filling D_ell is proved kernel-only)",
+      "prior_status": "active",
+      "scope": "historical-only",
+      "geometric_proof_effect": false
     },
     {
       "id": "RG-CDZ-2026V2-THM-3-3-GOOD-COVER-BRIDGE",
@@ -132,7 +149,7 @@
       "statement_file": "HomotopyCrossGateStatements.lean",
       "lean_declaration": "HomotopyCrossReferenceGate.rg_cdz_thm33_good_cover_bridge",
       "statement_declaration": "HomotopyCrossGeodesics.CdzThm33GoodCoverBridgeStatement",
-      "status": "active",
+      "status": "retired",
       "source_url": "https://arxiv.org/html/2610.21054v2#S3.SS2",
       "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
       "consumers": [
@@ -145,7 +162,10 @@
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCayleyPlane_refGated",
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_mod2HomologySphere_refGated"
       ],
-      "consumed_for": "local strong-convex good-cover basepoint-shift pieces over ev_0^{-1}V feeding kernel-only Mayer-Vietoris and energy transfer"
+      "consumed_for": "local strong-convex good-cover basepoint-shift pieces over ev_0^{-1}V feeding kernel-only Mayer-Vietoris and energy transfer",
+      "prior_status": "active",
+      "scope": "historical-only",
+      "geometric_proof_effect": false
     },
     {
       "id": "RG-CDZ-2026V2-THM-6-1-FINITE-PRIME-CRITERION",
@@ -158,7 +178,7 @@
       "statement_file": "HomotopyCrossGateStatements.lean",
       "lean_declaration": "HomotopyCrossReferenceGate.rg_cdz_thm61_finite_prime_criterion",
       "statement_declaration": "HomotopyCrossGeodesics.CdzThm61FinitePrimeCriterionStatement",
-      "status": "active",
+      "status": "retired",
       "source_url": "https://arxiv.org/html/2610.21054v2#S6.Thmtheorem1",
       "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
       "consumers": [
@@ -171,7 +191,10 @@
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_homotopyCayleyPlane_refGated",
         "HomotopyCrossReferenceGate.infinitelyManyPrimeClosedGeodesics_mod2HomologySphere_refGated"
       ],
-      "consumed_for": "five-condition criterion excluding finitely many geometrically distinct prime closed geodesics on (M, g)"
+      "consumed_for": "five-condition criterion excluding finitely many geometrically distinct prime closed geodesics on (M, g)",
+      "prior_status": "active",
+      "scope": "historical-only",
+      "geometric_proof_effect": false
     }
   ]
 }

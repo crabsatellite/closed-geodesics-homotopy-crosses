@@ -9,7 +9,6 @@
     "HomotopyCrossCriticalBands.lean",
     "HomotopyCrossDegreeCompensation.lean",
     "HomotopyCrossFreeLoopAndEquivariant.lean",
-    "HomotopyCrossGateStatements.lean",
     "lean-toolchain",
     "lakefile.toml",
     "lake-manifest.json",
@@ -20,7 +19,6 @@
     "trust_zero": true,
     "endpoint_declarations": [
       "HomotopyCrossGeodesics.hasInfinitelyManyPrimeClosedGeodesicImages_iff_seq",
-      "HomotopyCrossGeodesics.connectedSpace_sphereSpace",
       "HomotopyCrossGeodesics.CrossModel.oddClassDeg_step",
       "HomotopyCrossGeodesics.CrossModel.ghPowerDeg_eq",
       "HomotopyCrossGeodesics.criticalLevelAndThresholdBands",
@@ -48,7 +46,6 @@
     "cwd": ".",
     "required_output_tokens": [
       "audited=HomotopyCrossGeodesics.hasInfinitelyManyPrimeClosedGeodesicImages_iff_seq",
-      "audited=HomotopyCrossGeodesics.connectedSpace_sphereSpace",
       "audited=HomotopyCrossGeodesics.CrossModel.oddClassDeg_step",
       "audited=HomotopyCrossGeodesics.CrossModel.ghPowerDeg_eq",
       "audited=HomotopyCrossGeodesics.criticalLevelAndThresholdBands",

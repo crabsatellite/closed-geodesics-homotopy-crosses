@@ -1,6 +1,6 @@
 name = "closedgeodesicscross"
 version = "1.0.0"
-keywords = ["riemannian-geometry", "closed-geodesics", "homotopy-spheres", "crosses", "reference-gated"]
+keywords = ["riemannian-geometry", "closed-geodesics", "homotopy-spheres", "crosses"]
 defaultTargets = ["HomotopyCrossGeodesics"]
 
 [[require]]
@@ -14,8 +14,6 @@ roots = [
   "HomotopyCrossCarriers",
   "HomotopyCrossCriticalBands",
   "HomotopyCrossDegreeCompensation",
-  "HomotopyCrossFreeLoopAndEquivariant",
-  "HomotopyCrossGateStatements",
-  "HomotopyCrossReferenceGate"
+  "HomotopyCrossFreeLoopAndEquivariant"
 ]
 weakLeanArgs = ["--trust=0"]
