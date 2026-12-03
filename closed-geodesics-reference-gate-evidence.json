@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "active_gate_requires_verified_source_receipt": true,
+    "paper_citation_required": true,
+    "source_artifact_lock_required": true,
+    "exact_source_excerpt_required": true,
+    "semantic_binding_required": true
+  },
+  "receipts": [
+    {
+      "gate_id": "RG-CLIVIO-2025V1-COR-4-5-GH-NATURALITY",
+      "bib_key": "Clivio2025v1",
+      "upstream_verification_status": "unverified-preprint",
+      "source": {
+        "canonical_url": "https://arxiv.org/html/2510.23812v1#S4.ThmProp5",
+        "artifact_identity": "Clivio arXiv:2510.23812v1 (October 2025), Proposition 2.12 and Corollaries 4.3-4.5",
+        "locator": "Prop. 2.12 (S2.ThmProp12), Cor. 4.3-4.5 (S4.ThmProp3, S4.ThmProp5)",
+        "exact_excerpt": "Integral avoiding-stick coproduct commutes with (Omega f)_* up to degree factor (+1 for simply connected target / unique regular preimage); Prop. 2.12 projects the square to the relative based GH coproduct."
+      },
+      "formalization": {
+        "statement_file": "HomotopyCrossGateStatements.lean",
+        "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
+        "statement_declaration": "HomotopyCrossGeodesics.ClivioCor45GhNaturalityStatement",
+        "lean_declaration": "HomotopyCrossReferenceGate.rg_clivio_cor45_gh_naturality",
+        "bindings": [
+          {
+            "role": "carrier",
+            "source": "Integral and mod-2 based loop homology and relative product pairs",
+            "lean": "ClivioIntegralTransportData (HM_int, OutM_int, HM, OutM, CohM, CohP)",
+            "relation": "faithfully-represented"
+          },
+          {
+            "role": "kernel_bridge",
+            "source": "UCT torsion-free lifting and Kronecker pairing yielding mod-2 naturality",
+            "lean": "HomotopyCrossGeodesics.ghProduct_pullback_mod2_of_integral_lift",
+            "relation": "kernel-proved"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "Pinned to arXiv:2510.23812v1 and verified that mod-2 UCT upgrade is kernel-proved",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "gate_id": "RG-CDZ-2026V2-MODEL-COHOMOLOGY-AND-BOREL",
+      "bib_key": "CDZ2026v2",
+      "upstream_verification_status": "mixed-published-and-unverified-preprint",
+      "source": {
+        "canonical_url": "https://arxiv.org/html/2610.21054v2#S5.Thmtheorem1",
+        "artifact_identity": "James (Ann. of Math. 1955) + Eilenberg-Moore (Comment. Math. Helv. 1966) + CDZ arXiv:2610.21054v2 (28 Nov 2026)",
+        "locator": "CDZ v2 S2.SS3 (Lemma 2.10, Prop. 2.11), S4.Thmtheorem1 (Prop. 4.1), S5.Thmtheorem1 (Thm. 5.1)",
+        "exact_excerpt": "Standard CROSS model relative Borel cohomology decomposition B(P) = W oplus h W oplus W_0, w^{N_w} B(P) = 0, U^{N_U}-torsion G-lifts of W, G-lifts of W_0, odd classes X_{2j+1} with gap 2*nu, and unfiltered H*(BGamma)-linear comparison."
+      },
+      "formalization": {
+        "statement_file": "HomotopyCrossGateStatements.lean",
+        "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
+        "statement_declaration": "HomotopyCrossGeodesics.CdzModelCohomologyAndBorelStatement",
+        "lean_declaration": "HomotopyCrossReferenceGate.rg_cdz_model_cohomology_and_borel",
+        "bindings": [
+          {
+            "role": "model_algebra",
+            "source": "Monic quadratic S[X]/(X^2 + bX + c) and Q_j(a, h(h+a)) = P_j mod-2 identities",
+            "lean": "HomotopyCrossGeodesics.monicQuadratic_splitting, HomotopyCrossGeodesics.chebyshevQ_eq_sum_mod2",
+            "relation": "kernel-proved"
+          },
+          {
+            "role": "kernel_bridge",
+            "source": "Pullback of Borel decomposition, w/U annihilation, and odd classes to target M",
+            "lean": "HomotopyCrossGeodesics.equivariantBorel_pullback_conditions_three_four_five",
+            "relation": "kernel-proved"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "Pinned to CDZ arXiv:2610.21054v2; model algebra & target equivariant pullback kernel-proved",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "gate_id": "RG-CDZ-2026V2-PROP-2-8-CUT-OPERATORS",
+      "bib_key": "CDZ2026v2",
+      "upstream_verification_status": "unverified-preprint",
+      "source": {
+        "canonical_url": "https://arxiv.org/html/2610.21054v2#S2.Thmtheorem8",
+        "artifact_identity": "Chen-Deng-Zhang arXiv:2610.21054v2 (28 Nov 2026), Secs. 2.1-2.2 & 2.4 & App. A",
+        "locator": "S2.Thmtheorem4 (Prop. 2.4), S2.Thmtheorem8 (Prop. 2.8), S2.SS4 (Lemmas 2.13-2.15), A1",
+        "exact_excerpt": "On any closed simply connected Riemannian manifold, finite normalized chain diagrams admit left/right cut operators D_T^L, D_T^R and square chain H_T shifting support by < a + a' - l_T + kappa, plus polygonal lower bound c(xi) >= r_0 * j / n."
+      },
+      "formalization": {
+        "statement_file": "HomotopyCrossGateStatements.lean",
+        "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
+        "statement_declaration": "HomotopyCrossGeodesics.CdzProp28TargetCutStatement",
+        "lean_declaration": "HomotopyCrossReferenceGate.rg_cdz_prop28_target_cut",
+        "bindings": [
+          {
+            "role": "carrier",
+            "source": "Filtered F_2 strong-H^1 loop complex and finite-diagram cut-square packages",
+            "lean": "HomotopyCrossGeodesics.TargetCutInfrastructure",
+            "relation": "faithfully-represented"
+          },
+          {
+            "role": "kernel_bridge",
+            "source": "Fekete common limit, c_r - t_r <= c_1, positive slope, spectral window, unit recovery, uniform filling",
+            "lean": "HomotopyCrossGeodesics.criticalLevelAndThresholdBands, rightCut_unit_recovery, uniformFilling_of_fixedDegreeBounds",
+            "relation": "kernel-proved"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "Pinned to CDZ arXiv:2610.21054v2; verified c_r-t_r<=c_1, unit recovery, and uniform filling are NOT assumed in gate",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "gate_id": "RG-BMW-2026-GAFA-THM-4-1-FIXED-DEGREE-FILLING",
+      "bib_key": "BMW2026GAFA",
+      "upstream_verification_status": "peer-reviewed-published",
+      "source": {
+        "canonical_url": "https://link.springer.com/article/10.1007/s00039-026-00752-2",
+        "artifact_identity": "Block-Manin-Weinberger, Geom. Funct. Anal. (2026), DOI 10.1007/s00039-026-00752-2 (arXiv:2505.16907v2 Thm. 4.1(ii); CDZ Lemma 2.17)",
+        "locator": "GAFA (2026) Theorem 4.1(ii); arXiv:2505.16907v2 Sec. 4; CDZ v2 Lemma 2.17",
+        "exact_excerpt": "For each fixed homology degree b, any globally null-homologous b-cycle in Omega^{<a} bounds a (b+1)-chain in Omega^{<a + C_b} for a degree-dependent constant C_b."
+      },
+      "formalization": {
+        "statement_file": "HomotopyCrossGateStatements.lean",
+        "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
+        "statement_declaration": "HomotopyCrossGeodesics.BmwThm41FixedDegreeFillingStatement",
+        "lean_declaration": "HomotopyCrossReferenceGate.rg_bmw_thm41_fixed_degree_filling",
+        "bindings": [
+          {
+            "role": "fixed_degree_only",
+            "source": "Degree-dependent filling bound C_b evaluated only at 0 <= b < nu",
+            "lean": "HomotopyCrossGeodesics.FilteredF2LoopComplex.HasDegreeFillingBound",
+            "relation": "faithfully-represented"
+          },
+          {
+            "role": "kernel_bridge",
+            "source": "Degree-independent uniform filling D_ell across all j >= 0",
+            "lean": "HomotopyCrossGeodesics.FilteredF2LoopComplex.uniformFilling_of_fixedDegreeBounds",
+            "relation": "kernel-proved"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "Verified peer-reviewed GAFA publication and confirmed uniform filling is proved kernel-only downstream",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "gate_id": "RG-CDZ-2026V2-THM-3-3-GOOD-COVER-BRIDGE",
+      "bib_key": "CDZ2026v2",
+      "upstream_verification_status": "unverified-preprint",
+      "source": {
+        "canonical_url": "https://arxiv.org/html/2610.21054v2#S3.SS2",
+        "artifact_identity": "Chen-Deng-Zhang arXiv:2610.21054v2 (28 Nov 2026), Sec. 3",
+        "locator": "S3.SS2 (Theorem 3.3, Corollary 3.4)",
+        "exact_excerpt": "Finite strong-convex good cover transfers based-loop uniform filling and spectral window to local pieces ev_0^{-1}V and prepares relative root-energy cutoffs X_a = {F < a}."
+      },
+      "formalization": {
+        "statement_file": "HomotopyCrossGateStatements.lean",
+        "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
+        "statement_declaration": "HomotopyCrossGeodesics.CdzThm33GoodCoverBridgeStatement",
+        "lean_declaration": "HomotopyCrossReferenceGate.rg_cdz_thm33_good_cover_bridge",
+        "bindings": [
+          {
+            "role": "kernel_bridge",
+            "source": "Filtered Mayer-Vietoris finite-cover induction, constant-loop splitting, and l -> F energy transfer",
+            "lean": "HomotopyCrossGeodesics.filteredMayerVietoris_finCover, constantLoopProjection_splitting, length_to_rootEnergy_conditions_one_two",
+            "relation": "kernel-proved"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "Pinned to CDZ arXiv:2610.21054v2 Sec. 3; Mayer-Vietoris induction & energy transfer kernel-proved",
+        "reviewed_at": "2026-12-03"
+      }
+    },
+    {
+      "gate_id": "RG-CDZ-2026V2-THM-6-1-FINITE-PRIME-CRITERION",
+      "bib_key": "CDZ2026v2",
+      "upstream_verification_status": "unverified-preprint",
+      "source": {
+        "canonical_url": "https://arxiv.org/html/2610.21054v2#S6.Thmtheorem1",
+        "artifact_identity": "Chen-Deng-Zhang arXiv:2610.21054v2 (28 Nov 2026), Sec. 6 Theorem 6.1",
+        "locator": "S6.Thmtheorem1 (Theorem 6.1)",
+        "exact_excerpt": "If a closed smooth Riemannian manifold (M, g) satisfies conditions (1)-(5) on X_a = {F < a} and relative Borel cohomology, then (M, g) admits infinitely many geometrically distinct prime closed g-geodesics."
+      },
+      "formalization": {
+        "statement_file": "HomotopyCrossGateStatements.lean",
+        "statement_sha256": "fdcad186c81a92d856f2ff9d6e75a8372789bcbadcd4548432c146046e91566b",
+        "statement_declaration": "HomotopyCrossGeodesics.CdzThm61FinitePrimeCriterionStatement",
+        "lean_declaration": "HomotopyCrossReferenceGate.rg_cdz_thm61_finite_prime_criterion",
+        "bindings": [
+          {
+            "role": "target_conclusion",
+            "source": "Infinitely many geometrically distinct prime closed g-geodesics on (M, g)",
+            "lean": "HomotopyCrossGeodesics.HasInfinitelyManyPrimeClosedGeodesicImages",
+            "relation": "faithfully-represented"
+          }
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "method": "Pinned to CDZ arXiv:2610.21054v2 Sec. 6 Thm. 6.1; all five hypotheses (1)-(5) assembled downstream",
+        "reviewed_at": "2026-12-03"
+      }
+    }
+  ]
+}
