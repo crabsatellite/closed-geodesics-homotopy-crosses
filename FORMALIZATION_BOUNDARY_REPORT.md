@@ -2,7 +2,7 @@
 
 ## 1. Scope and Trust Architecture
 
-This repository formalizes the Lean 4 architecture for the theorem that every closed smooth manifold $M$ that is either homotopy equivalent to a compact rank-one symmetric space (`CROSS`) — $S^n$ ($n \ge 2$), $\mathbb{C}P^m$ ($m \ge 2$), $\mathbb{H}P^m$ ($m \ge 2$), or $\mathbb{O}P^2$ — or a simply connected closed smooth mod-$2$ homology $n$-sphere ($n \ge 2$) admits infinitely many geometrically distinct prime closed $g$-geodesics under every smooth Riemannian metric $g$ (without nondegeneracy or pinching hypotheses, and allowing exotic smooth structures).
+This repository formalizes the Lean 4 architecture for `Theorem 1.1` (answering Open Question 1 in Section 7 of Chen–Deng–Zhang, `arXiv:2610.21054v2`) and `Appendix A` (`Theorem A.1`): every closed smooth manifold $M$ homotopy equivalent to a simply connected compact rank-one symmetric space (`CROSS`) — $S^n$ ($n \ge 2$), $\mathbb{C}P^m$ ($m \ge 1$, via $\mathbb{C}P^1 \cong S^2$ and dedicated projective Lean corollaries for $m \ge 2$), $\mathbb{H}P^m$ ($m \ge 1$, via $\mathbb{H}P^1 \cong S^4$ and dedicated projective Lean corollaries for $m \ge 2$), or $\mathbb{O}P^2$ — as well as any simply connected closed smooth mod-$2$ homology $n$-sphere ($n \ge 2$), admits infinitely many geometrically distinct prime closed $g$-geodesics under every smooth Riemannian metric $g$ (without nondegeneracy or pinching hypotheses, and allowing exotic smooth structures).
 
 The formalization enforces a strict two-layer separation:
 

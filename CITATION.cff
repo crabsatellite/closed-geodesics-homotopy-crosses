@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the paper using the reference below."
-title: "Infinitely Many Closed Geodesic Images on Homotopy Rank-One Spaces and Mod-2 Homology Spheres"
+title: "Infinitely Many Geometrically Distinct Closed Geodesics on Manifolds Homotopy Equivalent to Compact Rank-One Symmetric Spaces"
 version: "1.0.0"
 url: https://github.com/crabsatellite/closed-geodesics-homotopy-crosses
 authors:
@@ -8,7 +8,7 @@ authors:
     given-names: Alex Chengyu
 preferred-citation:
   type: article
-  title: "Infinitely Many Closed Geodesic Images on Homotopy Rank-One Spaces and Mod-2 Homology Spheres"
+  title: "Infinitely Many Geometrically Distinct Closed Geodesics on Manifolds Homotopy Equivalent to Compact Rank-One Symmetric Spaces"
   authors:
     - family-names: Li
       given-names: Alex Chengyu

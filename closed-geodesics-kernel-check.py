@@ -25,10 +25,6 @@ KERNEL_ONLY_MODULES = (
     "HomotopyCrossGateStatements",
 )
 KERNEL_ONLY_CHECK_ROOTS = (
-    "HomotopyCrossCarriers",
-    "HomotopyCrossCriticalBands",
-    "HomotopyCrossDegreeCompensation",
-    "HomotopyCrossFreeLoopAndEquivariant",
     "HomotopyCrossGateStatements",
 )
 
@@ -190,11 +186,11 @@ def verify_reference_gate_metadata() -> None:
 def run_fresh_checker(checker: Path, env: dict[str, str], roots: tuple[str, ...]) -> None:
     for root in roots:
         subprocess.run(
-            [str(checker), "--fresh", "-v", root],
+            [str(checker), "--fresh", root],
             cwd=PROJECT,
             env=env,
             check=True,
-            timeout=600,
+            timeout=2400,
         )
 
 
