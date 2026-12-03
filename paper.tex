@@ -41,11 +41,15 @@
 \author{Alex Chengyu Li}
 \date{December 2026}
 \subjclass[2020]{Primary 53C22; Secondary 58E10, 55P35, 57R55}
+\hypersetup{
+  pdfauthor={Alex Chengyu Li},
+  pdftitle={Infinitely Many Geometrically Distinct Closed Geodesics on Manifolds Homotopy Equivalent to Compact Rank-One Symmetric Spaces}
+}
 
 \begin{abstract}
-Chen, Deng, and Zhang (\texttt{arXiv:2610.21054v2}) proved that every smooth Riemannian metric on a standard simply connected compact rank-one symmetric space (`CROSS') admits infinitely many geometrically distinct closed geodesics, and posed in Section~7 the open problem of extending this theorem to manifolds merely homotopy equivalent to a standard model. We resolve that question completely: if $P$ is $S^n$ ($n\ge 2$), $\CP^m$ ($m\ge 1$), $\HP^m$ ($m\ge 1$), or $\OP^2$ and $M$ is any closed smooth manifold homotopy equivalent to $P$, then for every smooth Riemannian metric $g$ on $M$ (without nondegeneracy or pinching hypotheses), $(M,g)$ carries infinitely many nonconstant prime closed $g$-geodesics with pairwise distinct geometric images in $M$, covering all exotic smooth spheres ($n\ge 5$), smooth homotopy projective spaces, and every smooth $4$-manifold homotopy equivalent to $S^4$ or $\CP^2$.
+Chen, Deng, and Zhang (\texttt{arXiv:2610.21054v2}) asked whether their closed-geodesic theorem extends to manifolds homotopy equivalent to a simply connected compact rank-one symmetric space. We prove that if a closed smooth manifold $M$ is homotopy equivalent to $S^n$ ($n\ge 2$), $\CP^m$ ($m\ge 1$), $\HP^m$ ($m\ge 1$), or $\OP^2$, then every smooth Riemannian metric on $M$ has infinitely many prime closed geodesics with pairwise distinct images. This includes exotic smooth spheres and smooth homotopy projective spaces.
 
-While a smooth homotopy equivalence transports the unfiltered loop-space operations and equivariant Borel decompositions (following Chen, Deng, and Zhang's observation via Clivio's naturality theorem), it cannot preserve lengths under a prescribed target metric; our new geometric work reconstructs the degree-independent uniform filling bound and length-to-root-energy spectral window intrinsically in $(M,g)$ itself, allowing Chen--Deng--Zhang's finite-prime obstruction criterion to apply. Specifically, a degree-$+1$ smooth pointed homotopy equivalence $f\colon (M,q)\to (P,p)$ transports the unfiltered mod-$2$ Pontryagin algebra, based Goresky--Hingston powers (via integral torsion-freeness), and unfiltered $O(2)$- and reflection-equivariant decompositions, whereas on $(M,g)$ itself we establish finite-diagram length-cutting estimates, Fekete critical/threshold bands, degree-$0$ unit recovery, uniform cycle filling from fixed-degree bounds of Block--Manin--Weinberger, and Mayer--Vietoris promotion to root-energy sublevels. Appendix~\ref{app:mod2} gives a separate degree-$1$ pinch-map proof for simply connected closed $\Ftwo$-homology spheres alongside a precedent audit of Saneblidze (2011) and Jones--McCleary (2016).
+We use Clivio's naturality theorem to transport the unfiltered based Goresky--Hingston powers and transport the equivariant Borel data by postcomposition. On the target manifold we obtain a degree-independent filling bound and a bounded-width root-energy spectral window, using the cut constructions of Chen--Deng--Zhang and the fixed-degree filling theorem of Block--Manin--Weinberger. These estimates allow us to apply Chen--Deng--Zhang's finite-prime criterion. An appendix gives an alternative degree-one pinch-map proof for simply connected mod-$2$ homology spheres.
 \end{abstract}
 
 \maketitle
@@ -54,10 +58,11 @@ While a smooth homotopy equivalence transports the unfiltered loop-space operati
 
 A central question in global Riemannian geometry asks whether every closed smooth manifold of dimension at least two, equipped with an arbitrary smooth Riemannian metric $g$, possesses infinitely many geometrically distinct closed $g$-geodesics. A closed $g$-geodesic $\gamma\colon S^1\to M$ (with $S^1=\R/\Z$) is a nonconstant periodic solution of the geodesic equation, and it is \emph{prime} if it cannot be written as $\gamma(t)=\gamma_0(kt)$ for an integer $k\ge 2$ and a shorter closed geodesic $\gamma_0$. Two closed geodesics are \emph{geometrically distinct} if their images $\gamma(S^1)\subseteq M$ are distinct subsets; shifting the basepoint along $S^1$, reversing orientation, or passing to iterates does not produce a new geometric image. On the Finsler side, Katok's irreversible perturbations of symmetric metrics~\cite{Katok1973} yield Finsler metrics on spheres and projective spaces with only finitely many prime closed geodesics, so the Riemannian (reversible) setting is essential.
 
-For simply connected manifolds, Gromoll and Meyer~\cite[Theorem~4]{GromollMeyer1969} combined Bott's iteration theory~\cite{Bott1956} with local Morse theory to prove that unboundedness of the Betti numbers of the free loop space $\Lambda M$ over some coefficient field forces infinitely many geometrically distinct closed geodesics for every Riemannian metric. Vigu\'e-Poirrier and Sullivan~\cite{ViguePoirrierSullivan1976} subsequently showed that, for a closed simply connected manifold $M$, the rational Betti numbers of $\Lambda M$ are unbounded if and only if the rational cohomology ring $H^*(M;\Q)$ requires at least two algebra generators. This settled the problem for almost all simply connected manifolds and isolated the monogenic rational-cohomology manifolds, led by the simply connected compact rank-one symmetric spaces (CROSSes): $S^n$ ($n\ge 2$), $\CP^m$ ($m\ge 1$), $\HP^m$ ($m\ge 1$), and $\OP^2$.
+For simply connected manifolds, Gromoll and Meyer~\cite[Theorem~4]{GromollMeyer1969} combined Bott's iteration theory~\cite{Bott1956} with local Morse theory to prove that unboundedness of the rational Betti numbers of the free loop space $\Lambda M$ forces infinitely many geometrically distinct closed geodesics for every Riemannian metric. Vigu\'e-Poirrier and Sullivan~\cite{ViguePoirrierSullivan1976} subsequently showed that, for a closed simply connected manifold $M$, the rational Betti numbers of $\Lambda M$ are unbounded if and only if the rational cohomology ring $H^*(M;\Q)$ requires at least two algebra generators. This settled the problem for almost all simply connected manifolds and isolated the monogenic rational-cohomology manifolds, led by the simply connected compact rank-one symmetric spaces (CROSSes): $S^n$ ($n\ge 2$), $\CP^m$ ($m\ge 1$), $\HP^m$ ($m\ge 1$), and $\OP^2$.
 
-For the two-sphere $S^2$, every smooth Riemannian metric carries infinitely many geometrically distinct closed geodesics by the theorems of Franks~\cite{Franks1992} and Bangert~\cite{Bangert1993}. In higher dimensions, a September 2026 preprint of OpenAI~\cite{OpenAI2026Spheres} resolved the problem for every smooth Riemannian metric on the standard sphere $S^n$ ($n\ge 2$), and Chen, Deng, and Zhang~\cite[Theorem~1.1]{CDZ2026v2} established the conclusion for every smooth manifold diffeomorphic to a standard simply connected CROSS (and hence also for real projective spaces by two-fold covering). Section~7 of~\cite{CDZ2026v2} explicitly posed as its first open question whether the theorem extends to closed smooth manifolds $M$ merely \emph{homotopy equivalent} to a standard CROSS, such as exotic spheres. In this paper we answer that question affirmatively: while a smooth homotopy equivalence transports unfiltered loop-space operations, it cannot preserve lengths in a target Riemannian metric, so the new geometric task carried out here is to recover degree-independent cycle filling and length-to-root-energy bounds directly in $(M,g)$ itself before applying Chen--Deng--Zhang's finite-prime criterion.
+For the two-sphere $S^2$, every smooth Riemannian metric carries infinitely many geometrically distinct closed geodesics by the theorems of Franks~\cite{Franks1992} and Bangert~\cite{Bangert1993}. In higher dimensions, a September 2026 preprint of OpenAI~\cite{OpenAI2026Spheres} resolved the problem for every smooth Riemannian metric on the standard sphere $S^n$ ($n\ge 2$), and Chen, Deng, and Zhang~\cite[Theorem~1.1]{CDZ2026v2} established the conclusion for every smooth manifold diffeomorphic to a standard simply connected CROSS (and hence also for real projective spaces by two-fold covering). Section~7 of~\cite{CDZ2026v2} explicitly posed as its first open question whether the theorem extends to closed smooth manifolds $M$ merely \emph{homotopy equivalent} to a standard CROSS, such as exotic spheres. In this paper we answer that question affirmatively: we transport the unfiltered loop-space operations and derive degree-independent cycle filling and length-to-root-energy bounds directly in $(M,g)$ before applying Chen--Deng--Zhang's finite-prime criterion.
 
+% scope-claim-begin: paper-main
 \begin{theorem}[Closed geodesics on homotopy rank-one spaces]\label{thm:main}
 Let $P$ be one of the standard simply connected compact rank-one symmetric spaces
 \[
@@ -68,14 +73,15 @@ Let $P$ be one of the standard simply connected compact rank-one symmetric space
 \]
 and let $M$ be a closed smooth manifold homotopy equivalent to $P$. Then for every smooth Riemannian metric $g$ on $M$, there exists a sequence of nonconstant prime closed $g$-geodesics on $M$ whose geometric images in $M$ are pairwise distinct.
 \end{theorem}
+% scope-claim-end: paper-main
 
-Several points clarify the scope of Theorem~\ref{thm:main}. First, by mod-$2$ Poincar\'e duality on closed manifolds, any closed smooth manifold $M$ homotopy equivalent to $P$ has the same dimension $n=\dim P\ge 2$ as $P$. Because $\CP^1$ is diffeomorphic to $S^2$ and $\HP^1$ is diffeomorphic to $S^4$, the distinct model families are $S^n$ ($n\ge 2$), $\CP^m$ ($m\ge 2$), $\HP^m$ ($m\ge 2$), and $\OP^2$ ($\dim\OP^2=16$). Second, the metric $g$ is not assumed to be bumpy or nondegenerate; degenerate critical manifolds of closed geodesics are fully permitted. Third, Theorem~\ref{thm:main} holds for every smooth structure within the homotopy type. Concretely, let $\Sigma^7$ be one of Milnor's exotic $7$-spheres~\cite{Milnor1956}: $\Sigma^7$ is homeomorphic and homotopy equivalent to $S^7$, yet its smooth atlas is not diffeomorphic to the standard sphere. No map $f\colon \Sigma^7\to S^7$ can be a diffeomorphism, so no Riemannian metric on $\Sigma^7$ pulls back smoothly from $S^7$ without singularities or metric distortion; an ``arbitrary smooth Riemannian metric $g$ on $\Sigma^7$'' is smooth with respect to $\Sigma^7$'s own atlas and defines its own geodesic flow, convexity radius, and possibly degenerate critical sets intrinsically on $\Sigma^7$. Theorem~\ref{thm:main} covers every such metric—bumpy or degenerate, and of any curvature sign—as well as all exotic spheres ($n\ge 5$), smooth homotopy projective spaces, and any smooth $4$-manifold homotopy equivalent to $S^4$ or $\CP^2$ without needing to decide whether exotic smooth $4$-spheres exist.
+Several points clarify the scope of Theorem~\ref{thm:main}. First, by mod-$2$ Poincar\'e duality on closed manifolds, any closed smooth manifold $M$ homotopy equivalent to $P$ has the same dimension $n=\dim P\ge 2$ as $P$. Because $\CP^1$ is diffeomorphic to $S^2$ and $\HP^1$ is diffeomorphic to $S^4$, the distinct model families are $S^n$ ($n\ge 2$), $\CP^m$ ($m\ge 2$), $\HP^m$ ($m\ge 2$), and $\OP^2$ ($\dim\OP^2=16$). Second, the result applies to every smooth metric $g$, including metrics with degenerate critical manifolds of closed geodesics. Third, Theorem~\ref{thm:main} holds for every smooth structure within the homotopy type. Concretely, let $\Sigma^7$ be one of Milnor's exotic $7$-spheres~\cite{Milnor1956}: $\Sigma^7$ is homeomorphic and homotopy equivalent to $S^7$, yet its smooth atlas is not diffeomorphic to the standard sphere. No map $f\colon \Sigma^7\to S^7$ can be a diffeomorphism, so no Riemannian metric on $\Sigma^7$ pulls back smoothly from $S^7$ without singularities or metric distortion; an ``arbitrary smooth Riemannian metric $g$ on $\Sigma^7$'' is smooth with respect to $\Sigma^7$'s own atlas and defines its own geodesic flow, convexity radius, and possibly degenerate critical sets intrinsically on $\Sigma^7$. Theorem~\ref{thm:main} allows all smooth metrics of any curvature sign on exotic spheres ($n\ge 5$), smooth homotopy projective spaces, and smooth $4$-manifolds homotopy equivalent to $S^4$ or $\CP^2$. Its conclusion for smooth $4$-manifolds is independent of the existence of exotic smooth $4$-spheres.
 
 \paragraph{Attribution and relation to Chen--Deng--Zhang.}
 Our proof takes its finite-prime obstruction theorem and standard-model computations from Chen, Deng, and Zhang~\cite{CDZ2026v2} (cited throughout according to the numbering of \texttt{arXiv:2610.21054v2}, 28 November 2026), together with the based Goresky--Hingston coproduct naturality of Clivio~\cite{Clivio2025v1} and the fixed-degree loop-space filling theorem of Block, Manin, and Weinberger~\cite{BMW2026GAFA}. In~\cite[\S7, ``Homotopy-equivalent manifolds'']{CDZ2026v2}, Chen, Deng, and Zhang noted that a smooth pointed homotopy equivalence $f\colon M\to P$ of degree $+1$, combined with Clivio~\cite[Proposition~2.12 and Corollaries~4.4--4.5]{Clivio2025v1} and torsion-freeness of $H_*(\Omega P;\Z)$, already transports the unfiltered mod-$2$ Goresky--Hingston powers $(\Omega f)^*(\alpha\gh\beta)=(\Omega f)^*\alpha\gh(\Omega f)^*\beta$, and observed that postcomposition commutes with loop reparametrization, while explicitly leaving the full transport and the metric-filtered comparison undone. The present paper carries out that complete program across all four CROSS families in a unified manner.
 
 \paragraph{Proof idea.}
-A smooth homotopy equivalence $f\colon M\to P$ transports unfiltered algebraic and equivariant invariants, yet cannot preserve lengths under a prescribed target metric $g$ on $M$. In particular, one cannot pull back the metric filtration from the standard model $P$ to $M$: if $f\colon M\to P$ and a smooth homotopy inverse $\tilde f\colon P\to M$ are used to shuttle chains between length sublevels, each round trip dilates loop lengths by at least $\operatorname{Lip}(f)\operatorname{Lip}(\tilde f)>1$. Over infinitely many homology degrees, this multiplicative distortion destroys the bounded-width spectral window $\lvert c(\xi)-\chi\deg\xi\rvert\le C$ and the degree-independent length compensation $c_r-t_r\le c_1$ needed to beat the finite-prime defect bound. Instead, we rebuild the degree-independent filling bound and length-to-root-energy spectral estimates directly in the target metric $g$ on $M$.
+Fix a smooth metric on the model $P$. Postcomposition by a smooth map $f\colon M\to P$ gives the estimate $\ell(f\circ\gamma)\le\operatorname{Lip}(f)\ell(\gamma)$, and a smooth homotopy inverse gives the analogous upper bound in the other direction. These comparisons are multiplicative in length. At critical levels growing linearly with degree, they alone give no additive error bound for the spectral window $\lvert c(\xi)-\chi\deg\xi\rvert\le C$ or the compensation $c_r-t_r\le c_1$. We derive both estimates in the prescribed metric $g$.
 
 We therefore separate the argument into two clean layers:
 \begin{enumerate}
@@ -85,7 +91,7 @@ We therefore separate the argument into two clean layers:
 Together, these steps verify all five hypotheses of Chen--Deng--Zhang's finite-prime criterion (Theorem~\ref{thm:cdz-criterion}) on the single target space $(M,g)$.
 
 \paragraph{Organization.}
-Section~\ref{sec:setup} fixes loop-space conventions, summarizes the model parameters in Table~\ref{tab:invariants}, and states the finite-prime criterion of Chen--Deng--Zhang. Section~\ref{sec:transport} constructs the smooth pointed homotopy equivalence and transports the unfiltered based-loop Pontryagin and Goresky--Hingston structures. Section~\ref{sec:based-filling} executes the intrinsic length-cutting, Fekete band, unit-recovery, and uniform filling proofs on $(M,g)$. Section~\ref{sec:free-equivariant} carries out the Mayer--Vietoris promotion to free loops, transports the equivariant Borel decompositions, and completes Theorem~\ref{thm:main}. Section~\ref{sec:context} reviews prior literature (including why generic-metric, Besse, spectral-resonance, and cellular-rank arguments do not settle Theorem~\ref{thm:main}) and documents the accompanying Lean~4 formalization, distinguishing clearly between paper proofs, kernel-only Lean proofs, and explicitly isolated external reference gates. Appendix~\ref{app:mod2} treats the subclass of simply connected mod-$2$ homology spheres via a degree-$1$ pinch map without a homotopy inverse and details the precedent coverage of Saneblidze (2011) and Jones--McCleary (2016).
+Section~\ref{sec:setup} fixes loop-space conventions, summarizes the model parameters in Table~\ref{tab:invariants}, and states the finite-prime criterion of Chen--Deng--Zhang. Section~\ref{sec:transport} constructs the smooth pointed homotopy equivalence and transports the unfiltered based-loop Pontryagin and Goresky--Hingston structures. Section~\ref{sec:based-filling} executes the intrinsic length-cutting, Fekete band, unit-recovery, and uniform filling proofs on $(M,g)$. Section~\ref{sec:free-equivariant} carries out the Mayer--Vietoris promotion to free loops, transports the equivariant Borel decompositions, and completes Theorem~\ref{thm:main}. Section~\ref{sec:context} reviews prior literature (including why generic-metric, Besse, spectral-resonance, and cellular-rank arguments do not settle Theorem~\ref{thm:main}) and identifies the components checked in Lean~4 and the scope of their verification. Appendix~\ref{app:mod2} treats the subclass of simply connected mod-$2$ homology spheres via a degree-$1$ pinch map without a homotopy inverse and details the precedent coverage of Saneblidze (2011) and Jones--McCleary (2016).
 
 \section{Loop Spaces, Model Parameters, and the Finite-Prime Criterion}\label{sec:setup}
 
@@ -119,11 +125,15 @@ and $X_a(M) = \{\gamma\in \Lambda M : F(\gamma)<a\}$.
 Clearly $i_M(M)\subseteq \Lambda^{<a} M$ and $i_M(M)\subseteq X_a(M)$ whenever $a>0$, so the relative pairs $(\Lambda^{<a} M,M)$ and $(X_a(M),M)$ are defined for all $a>0$ (identifying $M$ with $i_M(M)$).
 
 \subsection{Unified CROSS invariants}\label{subsec:invariants}
+% formal-claim-begin: model-gh-degree
 Each standard model $P$ carries four integer parameters: its real dimension $n=\dim P$, a base step $d_\eta\in\{2,4,8\}$ for projective/Cayley models (and $d_\eta=n$ for spheres), the lowest positive degree $e$ of $H_*(\Omega_p P;\Ftwo)$, and a periodicity step $\nu>e$. Set
 \[
  \lambda_r = r\nu - (n-1) = e + (r-1)\nu \qquad (r\ge 1).
 \]
+% formal-claim-end: model-gh-degree
+% formal-claim-begin: odd-stage-gap
 Notice that for $r\ge 1$, $\lambda_r\ge e\ge 1$, and $\lambda_{r+2}-\lambda_r = 2\nu$ is the constant degree gap between consecutive odd-indexed stages. Table~\ref{tab:invariants} lists all numerical invariants used throughout the paper, including the annihilation exponents $N_w$ and $N_U$ appearing in equivariant Borel cohomology.
+% formal-claim-end: odd-stage-gap
 
 \begin{table}[ht]
 \centering
@@ -156,14 +166,17 @@ For a closed Riemannian manifold $(M,g)$, write the graded direct sums
 and let $\res_M\colon L(M)\to B(M)$ be the subgroup restriction map induced by $R\hookrightarrow G$. Recall that $H^*(BR;\Ftwo)=\Ftwo[w]$, where $w=w_1\in H^1(BR;\Ftwo)$ is the first Stiefel--Whitney class of the sign representation, and $H^*(BG;\Ftwo)=\Ftwo[w_1,w_2]$ where $w_1$ and $U=w_2\in H^2(BG;\Ftwo)$ are the Stiefel--Whitney classes of the standard two-dimensional $O(2)$-representation; under $R\hookrightarrow G$, $w_1\mapsto w$ and $w_2\mapsto 0$. The projection $E\Gamma\times_\Gamma \Lambda M\to B\Gamma$ endows $B(M)$ with an $\Ftwo[w]$-module structure and $L(M)$ with an $\Ftwo[w_1,U]$-module structure, and $\res_M$ is $\Ftwo[w_1]$-linear.
 
 Furthermore, because $\rho\in R$ fixes $0\in S^1$, the evaluation map $\ev_0\colon \Lambda M\to M$ is $R$-equivariant when $M$ carries the trivial $R$-action. Given a class $\eta_M\in H^{d_\eta}(M;\Ftwo)$, its pullback via the $R$-equivariant projection $\mathrm{pr}_2\circ(\id\times_R\ev_0)\colon ER\times_R \Lambda M \to BR\times M \to M$ defines an absolute Borel class
+% scope-claim-begin: paper-evaluation-class
 \begin{equation}\label{eq:h-action}
  h_M \coloneqq (\mathrm{pr}_2\circ (\id\times_R\ev_0))^*(\eta_M)\in H_R^{d_\eta}(\Lambda M;\Ftwo)
 \end{equation}
+% scope-claim-end: paper-evaluation-class
 (abbreviated $\ev_0^*\eta_M$ below), which acts on the relative module $B(M)$ by the relative cup product $x\mapsto h_M x \in B^{j+d_\eta}(M)$ for $x\in B^j(M)$. (Notice that no $G$-equivariant lift of $h_M$ is needed: $h_M$ acts only on $B(M)$.)
 
-We can now state the finite-prime obstruction theorem of Chen, Deng, and Zhang~\cite[Theorem~6.1]{CDZ2026v2}.
+We use the following sufficient form of Chen, Deng, and Zhang's finite-prime obstruction criterion~\cite[Theorem~6.1]{CDZ2026v2}.
 
-\begin{theorem}[Finite-prime obstruction criterion; {\cite[Theorem~6.1]{CDZ2026v2}}]\label{thm:cdz-criterion}
+% scope-claim-begin: paper-cdz-criterion
+\begin{theorem}[A sufficient form of {\cite[Theorem~6.1]{CDZ2026v2}}]\label{thm:cdz-criterion}
 Let $(M,g)$ be a closed Riemannian manifold of dimension $n\ge 2$. Write $X_a=X_a(M)=\{F<a\}\subseteq \Lambda M$. Suppose there exist constants $\chi>0$, $D>0$, $C_{\mathrm{sp}}\ge 0$, integers $d_\eta\ge 2$, $N_w\ge 1$, $N_U\ge 1$, $\Delta_{\mathrm{odd}}\ge 1$, and a cohomology class $\eta_M\in H^{d_\eta}(M;\Ftwo)$ with associated evaluation action $h_M$ on $B(M)$ such that the following five hypotheses hold:
 \begin{enumerate}
  \item[\textup{(H1)}] \textup{(Uniform root-energy filling)} For every $a>0$ and every $j\ge 0$,
@@ -182,10 +195,13 @@ Let $(M,g)$ be a closed Riemannian manifold of dimension $n\ge 2$. Write $X_a=X_
 \end{enumerate}
 Then $(M,g)$ has infinitely many nonconstant prime closed $g$-geodesics with pairwise distinct geometric images in $M$.
 \end{theorem}
+% scope-claim-end: paper-cdz-criterion
 
+% scope-claim-begin: paper-strict-sublevels
 \begin{remark}\label{rem:strict-sublevels}
 In~\cite[Theorem~6.1]{CDZ2026v2}, hypothesis~(H2) is stated with strict inequalities $a<\chi j - C_{\mathrm{sp}}$ and $a>\chi j + C_{\mathrm{sp}}$; no assertion is needed at the endpoints $a=\chi j \pm C_{\mathrm{sp}}$. Likewise,~\cite[Remark~6.15]{CDZ2026v2} emphasizes that Theorem~\ref{thm:cdz-criterion} applies to any closed Riemannian manifold $(M,g)$ satisfying~(H1)--(H5), without assuming $M$ is diffeomorphic to a symmetric space.
 \end{remark}
+% scope-claim-end: paper-strict-sublevels
 
 \section{Pointed Homotopy Transport of the Based Loop Algebra}\label{sec:transport}
 
@@ -193,6 +209,7 @@ In this section we fix a closed smooth manifold $M$ homotopy equivalent to one o
 
 \subsection{Smooth pointed homotopy equivalences and \texorpdfstring{$H^1$}{H1} continuity}\label{subsec:smooth-he}
 
+% scope-claim-begin: paper-smooth-he
 \begin{lemma}\label{lem:smooth-he}
 There exist smooth pointed maps $f\colon (M,q)\to (P,p)$ and $\tilde f\colon (P,p)\to (M,q)$ with $\degmap f = +1$ (for suitable orientations on $M$ and $P$), together with smooth pointed homotopies $\tilde f\circ f \simeq \id_M$ and $f\circ \tilde f \simeq \id_P$ fixing $q$ and $p$, respectively. Moreover:
 \begin{enumerate}
@@ -201,7 +218,9 @@ There exist smooth pointed maps $f\colon (M,q)\to (P,p)$ and $\tilde f\colon (P,
  \item[\textup{(c)}] Consequently, $f_*\colon \Omega_q M\to \Omega_p P$ is a homotopy equivalence, and $f_\Lambda\colon (\Lambda M,M)\to (\Lambda P,P)$ is an $O(2)$-equivariant homotopy equivalence of pairs.
 \end{enumerate}
 \end{lemma}
+% scope-claim-end: paper-smooth-he
 
+% scope-claim-begin: paper-smooth-he-proof
 \begin{proof}
 Start with any continuous homotopy equivalence $h_0\colon M\to P$ and homotopy inverse $k_0\colon P\to M$. By connectedness of $P$, the inclusion $\{q\}\hookrightarrow M$ has the homotopy extension property (being a closed cofibration of smooth manifolds), so after composing $h_0$ with a homotopy moving $h_0(q)$ to $p$ we may assume $h_0(q)=p$, and similarly $k_0(p)=q$. Let $H\colon M\times[0,1]\to M$ be a free homotopy from $k_0\circ h_0$ to $\id_M$. Its basepoint trace $t\mapsto H(q,t)$ is a closed loop in $M$ based at $q$. Since $M$ is simply connected, this loop is nullhomotopic rel $\{0,1\}$, so extending from the union $(M\times\{0,1\})\cup(\{q\}\times[0,1])\hookrightarrow M\times[0,1]$ (again a cofibration) replaces $H$ by a homotopy fixing $q$ throughout; the same argument applied to $h_0\circ k_0\simeq \id_P$ uses $\pi_1(P,p)=1$. Choosing orientations on $M$ and $P$ so that $\degmap(h_0)=+1$ (the induced isomorphism $H_n(M;\Z)\xrightarrow{\cong} H_n(P;\Z)$ carries $[M]$ to $+[P]$), first homotope $h_0$ and $k_0$ rel basepoint (collapsing a small closed ball around $q$, respectively $p$, onto the basepoint) so that they are constant in neighborhoods of $q$ and $p$, and then apply relative smooth approximation to obtain smooth pointed maps $f\colon (M,q)\to (P,p)$ and $\tilde f\colon (P,p)\to (M,q)$ homotopic rel basepoint to $h_0$ and $k_0$. For the pointed homotopies $H_M$ and $H_P$, reparametrize the continuous pointed homotopy $\tilde f\circ f \simeq \id_M$ to a continuous pointed homotopy $H_M^0\colon M\times[0,1]\to M$ that is constant in $t$ on time collars $[0,\tfrac14]$ and $[\tfrac34,1]$ while preserving $q$, apply smooth approximation on $M\times[0,1]$ relative to the smooth collar region $M\times([0,\tfrac18]\cup[\tfrac78,1])$ to obtain $\widetilde H_M$, and then postcompose $\widetilde H_M(-,t)$ with a smooth $t$-dependent diffeomorphism $\psi_t\colon M\to M$ supported in a small ball around $q$ (with $\psi_t=\id_M$ for $t\in[0,\tfrac18]\cup[\tfrac78,1]$, obtained by choosing the approximation sufficiently $C^0$-close to $H_M^0$ so that $\widetilde H_M(q,t)$ remains inside a normal ball around $q$ and integrating a compactly supported radial vector field) that moves $\widetilde H_M(q,t)$ back to $q$, defining $H_M(x,t)=\psi_t(\widetilde H_M(x,t))$. The same construction yields a smooth pointed homotopy $H_P\colon P\times[0,1]\to P$ between $f\circ \tilde f$ and $\id_P$.
 
@@ -214,9 +233,22 @@ converges to $0$ in $L^2(S^1,\R^{K_2})$. Thus $f_\Lambda\colon \Lambda M\to \Lam
 
 Part~(b) is immediate from the pointwise formulas: $(f\circ(\gamma_1*\gamma_2))(t)$ agrees with $(f\circ\gamma_1)*(f\circ\gamma_2)(t)$ for every $t\in[0,1]$, and $(f\circ(\sigma\cdot\gamma))(t)=f(\gamma(\sigma^{-1}t))=(\sigma\cdot(f\circ\gamma))(t)$ for every $\sigma\in O(2)$ and $t\in S^1$. Part~(c) follows immediately because the smooth pointed homotopies $\tilde f\circ f\simeq \id_M$ and $f\circ \tilde f\simeq \id_P$ induce strong-$H^1$ homotopies fixing $q$ (respectively $p$) and commuting strictly with $O(2)$ on $(\Lambda M,M)$ and $(\Lambda P,P)$.
 \end{proof}
+% scope-claim-end: paper-smooth-he-proof
 
 \subsection{Comparison of \texorpdfstring{$H^1$}{H1} and \texorpdfstring{$C^0$}{C0} loop models and Clivio's naturality}\label{subsec:clivio}
-Following Goresky--Hingston~\cite[\S\S9, 14]{GoreskyHingston2009}, Clivio~\cite[\S2]{Clivio2025v1}, and Chen--Deng--Zhang~\cite[\S2.2]{CDZ2026v2}, we work with the based Goresky--Hingston coproduct over $\Ftwo$ (and $\Z$ during coefficient lifting). On a closed oriented Riemannian manifold $(Y,g_Y)$ of dimension $n\ge 2$ with basepoint $y_0\in Y$, fix a radius $0<\varepsilon_Y<\operatorname{inj}(Y,g_Y)/2$ inside the convexity radius of $(Y,g_Y)$, and let $\Theta_Y\in C^n(Y\times Y, (Y\times Y)\setminus\Delta_Y;\Z)$ be a normalized integral Thom cocycle for the diagonal $\Delta_Y$, supported in the $\varepsilon_Y$-tubular neighborhood of $\Delta_Y$. Its pullback to $Y\times\{y_0\}$ represents the Thom class of the oriented point $\{y_0\}\subset Y$. Given a based loop $\gamma$ whose midpoint $\gamma(\tfrac12)$ lies within $\varepsilon_Y$ of $y_0$, the short geodesic segment from $y_0$ to $\gamma(\tfrac12)$ and its reverse allow one to cut $\gamma$ at $t=\tfrac12$ into two closed based loops $\gamma_{[0,1/2]}$ and $\gamma_{[1/2,1]}$. In Clivio's continuous avoiding-stick model~\cite[Definition~2.5]{Clivio2025v1}, the absolute coproduct $\vee_{\Omega Y}\colon H_*(\Omega_{y_0}^{C^0} Y;\Z)\to H_{*-n+1}(\Omega_{y_0}^{C^0} Y\times \Omega_{y_0}^{C^0} Y;\Z)$ is defined by restricting chains (up to subdivision and basepoint retraction) to avoid the stick $\{c_{y_0}\}$ at $t=\tfrac12$, capping with the diagonal Thom cocycle via $(\ev_{1/2},c_{y_0})$ on the parameter interval $[0,1]$, and closing the two halves by short geodesic arcs to $y_0$;~\cite[Proposition~2.12]{Clivio2025v1} projects $\vee_{\Omega Y}$ to the relative pair modulo constant loops and coordinate axes. In the $H^1$ setting, Chen--Deng--Zhang~\cite[Proposition~2.4]{CDZ2026v2} perform this same midpoint Thom cap product and short-arc closure in fixed time slots, yielding the degree-$(-n+1)$ relative homology coproduct
+Let $(Y,g_Y)$ be a closed oriented Riemannian $n$-manifold with basepoint $y_0$ and constant loop $c=c_{y_0}$. Write $\mathcal L$ for its based loop space in either the strong $H^1$ or the $C^0$ topology. For $I=[0,1]$, put
+\[
+ X=I\times\mathcal L,\qquad
+ A=(\partial I\times\mathcal L)\cup(I\times\{c\}),\qquad
+ e(t,\gamma)=\gamma(t).
+\]
+Choose a strongly convex normal ball $U$ about $y_0$ and a local orientation cocycle $\tau\in C^n(U,U\setminus\{y_0\};\Z)$, reduced modulo $2$ when working over $\Ftwo$. On $V=e^{-1}(U)$, let $s_x$ be the short geodesic from $x$ to $y_0$, for $x=\gamma(t)$. Define
+\[
+ K(t,\gamma)=\bigl(\gamma|_{[0,t]}\mathbin{\#}s_x,\;\bar s_x\mathbin{\#}\gamma|_{[t,1]}\bigr),
+\]
+where $\bar s_x$ is the reverse of $s_x$ and each of the two pieces in each loop occupies half its parameter interval. At $t=0$ or $t=1$ one factor is $c$, and both factors are $c$ on $I\times\{c\}$. Write $B=(\mathcal L\times\{c\})\cup(\{c\}\times\mathcal L)$ for these output axes. The cut is continuous in both models. For strong $H^1$, continuity of restriction followed by linear rescaling in the interior follows from strong continuity of affine rescaling on $L^2$ derivatives. At a collapsing interval $[0,t]$, the rescaled squared derivative norm is $t\int_0^t|\dot\gamma|^2$, which tends to zero also along strong $H^1$ families. The same reasoning applies to $[t,1]$.
+
+The coproduct starts with $[I,\partial I]\times[z]\in H_{*+1}(X,A)$. Represent it by small chains for the open cover $V,\;X\setminus e^{-1}(y_0)$. The small-chain subcomplex modulo $C_*(A)$ computes $H_*(X,A)$ by subdivision, since $A\subset V$. On simplices in $V$, cap with $e^*\tau$ and apply $K_*$. On simplices in $X\setminus e^{-1}(y_0)$ the cap is zero, including on the overlap because $\tau$ is relative. The cap boundary formula and $K(A)\subset B$ give a map on relative homology. This is the local excision-and-cap construction and gives the degree $1-n$ coproduct
 \[
  \vee_{\mathrm{GH}}\colon H_*(\Omega_{y_0} Y, \{c_{y_0}\})
  \longrightarrow H_{*-n+1}\bigl(\Omega_{y_0} Y\times \Omega_{y_0} Y,\; (\Omega_{y_0} Y\times\{c_{y_0}\})\cup(\{c_{y_0}\}\times\Omega_{y_0} Y)\bigr).
@@ -227,38 +259,51 @@ In positive degrees ($j>0$), $H_j(\Omega_{y_0} Y)\cong H_j(\Omega_{y_0} Y,\{c_{y
  \longrightarrow H^{p+q+n-1}(\Omega_{y_0} Y;\Ftwo)\qquad (p,q>0),
 \]
 characterized for all $\alpha\in H^p$, $\beta\in H^q$, and $z\in H_{p+q+n-1}(\Omega_{y_0} Y;\Ftwo)$ by
+% scope-claim-begin: paper-gh-kronecker
 \begin{equation}\label{eq:gh-kronecker}
  \langle \alpha\gh\beta,\, z\rangle = \langle \alpha\times\beta,\, \vee_{\mathrm{GH}}(z)\rangle.
 \end{equation}
+% scope-claim-end: paper-gh-kronecker
 Notice that for positive-degree classes $\alpha,\beta$, the cross product $\alpha\times\beta$ vanishes on the axes $(\Omega_{y_0} Y\times\{c_{y_0}\})\cup(\{c_{y_0}\}\times\Omega_{y_0} Y)$, so $\alpha\times\beta$ is a well-defined relative cohomology class of the output pair.
 
 We first verify that the strong-$H^1$ inclusion $\iota_Y\colon \Omega_{y_0} Y \hookrightarrow \Omega_{y_0}^{C^0} Y$ induces an isomorphism on homology intertwining $\vee_{\mathrm{GH}}$ (and hence $\gh$), so that Clivio's topological theorems in $\Omega^{C^0}$ apply directly to the $H^1$ model used by Chen--Deng--Zhang.
 
+% scope-claim-begin: paper-h1-c0
 \begin{lemma}\label{lem:h1-c0-comparison}
-For any closed simply connected Riemannian manifold $(Y,g_Y)$, the inclusion $\iota_Y\colon \Omega_{y_0} Y\hookrightarrow \Omega_{y_0}^{C^0} Y$ induces an isomorphism on homology (over $\Z$ and over $\Ftwo$) that intertwines the relative based Goresky--Hingston coproduct $\vee_{\mathrm{GH}}$ in Chen--Deng--Zhang~\cite[Proposition~2.4]{CDZ2026v2} with that of Clivio~\cite[Proposition~2.12]{Clivio2025v1}.
+For a closed simply connected Riemannian manifold $(Y,g_Y)$ of dimension $n\ge 2$, the inclusion $\iota_Y\colon \Omega_{y_0} Y\hookrightarrow \Omega_{y_0}^{C^0} Y$ induces an isomorphism on homology over $\Z$ and $\Ftwo$. It intertwines the strong-$H^1$ and continuous relative based Goresky--Hingston coproducts. Over $\Ftwo$, the strong-$H^1$ coproduct is dual to the product in Chen--Deng--Zhang~\cite[Proposition~2.4]{CDZ2026v2}.
 \end{lemma}
+% scope-claim-end: paper-h1-c0
 
+% scope-claim-begin: paper-h1-c0-proof
 \begin{proof}
-Let $0<r_0<\operatorname{conv}(Y,g_Y)$ be less than the convexity radius of $(Y,g_Y)$. Given any finite family of singular chains (and their boundaries) in $\Omega_{y_0}^{C^0} Y$, their total support is a compact subset of $C^0(S^1,Y)$ and hence equicontinuous. We may therefore choose an even integer $N=2N_0$ large enough that for every loop $\gamma$ in this compact family and every subinterval $[k/N,(k+1)/N]$, $\gamma([k/N,(k+1)/N])$ has diameter $<r_0$. Replacing each arc $\gamma|_{[k/N,(k+1)/N]}$ by the unique shortest geodesic segment between $\gamma(k/N)$ and $\gamma((k+1)/N)$ defines a continuous map $P_N$ from that compact family into the strong $H^1$ space $\Omega_{y_0} Y$ (indeed, piecewise geodesic loops with fixed break points depend continuously in strong $H^1$ on their vertices inside $r_0$-convex balls). For any $t\in[k/N,(k+1)/N]$, both $\gamma(k/N)$ and $\gamma((k+1)/N)$ lie in the $r_0$-ball $B(\gamma(t),r_0)$, which is geodesically convex since $r_0<\operatorname{conv}(Y,g_Y)$; hence the shortest geodesic $(P_N\gamma)|_{[k/N,(k+1)/N]}$ stays inside $B(\gamma(t),r_0)$, so $d(\gamma(t),(P_N\gamma)(t))<r_0$ for all $t\in S^1$. In $\Omega_{y_0}^{C^0} Y$, $P_N$ is therefore homotopic to the inclusion along pointwise shortest geodesics connecting $\gamma(t)$ to $(P_N\gamma)(t)$; on any subcomplex already lying in $\Omega_{y_0} Y$, Chen--Deng--Zhang~\cite[Lemma~2.14]{CDZ2026v2} provides a strong-$H^1$ homotopy prism from the subcomplex to its image under $P_N$. Applying this to cycles gives surjectivity of $(\iota_Y)_*$, and applying it to a null-homology in $\Omega_{y_0}^{C^0} Y$ of an $H^1$-cycle gives injectivity.
+Let $0<r_0<\operatorname{conv}(Y,g_Y)$ be less than the convexity radius of $(Y,g_Y)$. Given any finite family of singular chains (and their boundaries) in $\Omega_{y_0}^{C^0} Y$, their total support is a compact subset of $C^0(S^1,Y)$ and hence equicontinuous. We may therefore choose an integer $N$ large enough that for every loop $\gamma$ in this compact family and every subinterval $[k/N,(k+1)/N]$, $\gamma([k/N,(k+1)/N])$ has diameter $<r_0$. Replacing each arc $\gamma|_{[k/N,(k+1)/N]}$ by the unique shortest geodesic segment between $\gamma(k/N)$ and $\gamma((k+1)/N)$ defines a continuous map $P_N$ from that compact family into the strong $H^1$ space $\Omega_{y_0} Y$ (indeed, piecewise geodesic loops with fixed break points depend continuously in strong $H^1$ on their vertices inside $r_0$-convex balls). For any $t\in[k/N,(k+1)/N]$, both $\gamma(k/N)$ and $\gamma((k+1)/N)$ lie in the $r_0$-ball $B(\gamma(t),r_0)$, which is geodesically convex since $r_0<\operatorname{conv}(Y,g_Y)$; hence the shortest geodesic $(P_N\gamma)|_{[k/N,(k+1)/N]}$ stays inside $B(\gamma(t),r_0)$, so $d(\gamma(t),(P_N\gamma)(t))<r_0$ for all $t\in S^1$. In $\Omega_{y_0}^{C^0} Y$, $P_N$ is therefore homotopic to the inclusion along pointwise shortest geodesics connecting $\gamma(t)$ to $(P_N\gamma)(t)$; on any subcomplex already lying in $\Omega_{y_0} Y$, Chen--Deng--Zhang~\cite[Lemma~2.14]{CDZ2026v2} provides a strong-$H^1$ homotopy prism from the subcomplex to its image under $P_N$. Applying this to cycles gives surjectivity of $(\iota_Y)_*$, and applying it to a null-homology in $\Omega_{y_0}^{C^0} Y$ of an $H^1$-cycle gives injectivity.
 
-Because $N=2N_0$ is even, $t=\tfrac12$ is a grid point, so $P_N$ fixes the constant loop $c_{y_0}$, preserves evaluation at $t=\tfrac12$, preserves half-constant loops, and preserves the coordinate-axis pairs $(\Omega_{y_0} Y\times \Omega_{y_0} Y,\, \Omega_{y_0} Y\times\{c_{y_0}\}\cup\{c_{y_0}\}\times\Omega_{y_0} Y)$. Moreover, the inclusion $\iota_Y\colon \Omega_{y_0} Y\hookrightarrow \Omega_{y_0}^{C^0} Y$ strictly commutes with evaluation at $t=\tfrac12$, fixed-slot reparametrization, local short-arc insertion, midpoint cutting, and pullback of the diagonal Thom cocycle $\Theta_Y$, and relative cross product and excision are natural with respect to $\iota_Y$. Thus $(\iota_Y)_*$ intertwines the $H^1$ coproduct of~\cite[Proposition~2.4]{CDZ2026v2} with the continuous relative coproduct of~\cite[Proposition~2.12]{Clivio2025v1}.
+For the coproduct, use the inclusion itself on small chains. The open sets, cocycle, and cut in the $H^1$ model are the restrictions of the corresponding data in the $C^0$ model. The inclusion preserves the input relative subspaces and the output axes and commutes with the cross product, the cap, and the cut. A small-chain representative in $H^1$ is still small in $C^0$. This proves the comparison for the moving-time construction.
+
+To identify the construction with Clivio's Definition~2.5, first reparametrize the loop by giving $[0,t]$ and $[t,1]$ half the time each. The midpoint of the reparametrized loop is then $e(t,\gamma)$. Clivio's local retraction in Section~2.1 may use the radial contraction in $U$. It inserts $s_x$ and $\bar s_x$ at this midpoint, with all four pieces occupying equal slots. Cutting the retracted loop at its midpoint gives exactly $K(t,\gamma)$. The reparametrization sends $A$ to half-constant loops, and it pulls the midpoint evaluation back to $e$, so subdivision and cap naturality identify the two relative constructions. Over $\Ftwo$ the switch of the factors of the interval cross product has no sign. The cap--cup comparison in the proof of Chen--Deng--Zhang's Proposition~2.4 identifies the pairing of this local-orientation construction with their product: the diagonal cocycle restricted to the based slice and the point-orientation cocycle represent the same class relative to the complement of a small closed ball in $U$, and the cut maps are the same.
 \end{proof}
+% scope-claim-end: paper-h1-c0-proof
 
 We now transport the positive-degree Goresky--Hingston product $\gh$ from $P$ to $M$ over $\Ftwo$.
 
+% scope-claim-begin: paper-gh-naturality
 \begin{proposition}[Mod-$2$ naturality of $\gh$]\label{prop:gh-naturality}
 Let $f\colon (M,q)\to (P,p)$ be the smooth pointed homotopy equivalence of degree $+1$ from Lemma~\ref{lem:smooth-he}, and let $(\Omega f)_*\colon H_*(\Omega_q M;\Ftwo)\xrightarrow{\cong} H_*(\Omega_p P;\Ftwo)$ and $(\Omega f)^*\colon H^*(\Omega_p P;\Ftwo)\xrightarrow{\cong} H^*(\Omega_q M;\Ftwo)$ be the induced isomorphisms. Then for all cohomology classes $\alpha,\beta\in H^{>0}(\Omega_p P;\Ftwo)$,
+% scope-claim-begin: paper-gh-natural-identity
 \begin{equation}\label{eq:gh-natural}
  (\Omega f)^*(\alpha\gh\beta) = (\Omega f)^*\alpha \gh (\Omega f)^*\beta.
 \end{equation}
+% scope-claim-end: paper-gh-natural-identity
 \end{proposition}
+% scope-claim-end: paper-gh-naturality
 
+% scope-claim-begin: paper-gh-naturality-proof
 \begin{proof}
 Clivio~\cite[Corollary~4.5]{Clivio2025v1} applies to any pointed map $f\colon (M,q)\to (P,p)$ between closed oriented manifolds of the same dimension $n>1$ with $P$ simply connected, showing that $\vee_{\Omega P}\circ (\Omega f)_* = (\degmap f)\,(\Omega f\times\Omega f)_*\circ \vee_{\Omega M}$ on integral homology. Since $\degmap f=+1$, this gives
 \[
  (\Omega f \times \Omega f)_*\circ \vee_{\Omega M} = \vee_{\Omega P}\circ (\Omega f)_*.
 \]
-(Note that~\cite[Corollary~4.5]{Clivio2025v1} holds for $\Omega^{C^0}$ and, by Lemma~\ref{lem:h1-c0-comparison}, transfers verbatim to our $H^1$ spaces.) By Clivio~\cite[Proposition~2.12]{Clivio2025v1}, projecting the input to $H_*(\Omega_q M,\{c_q\};\Z)$ and the output to the relative pair $(\Omega_q M\times\Omega_q M,\; (\Omega_q M\times\{c_q\})\cup(\{c_q\}\times\Omega_q M))$ gives the corresponding commutative square for $\vee_{\mathrm{GH}}$ with integer coefficients, where the input projection is an isomorphism in positive degrees.
+Both sides here are defined in the $C^0$ model. By Clivio~\cite[Proposition~2.12]{Clivio2025v1}, projecting the source modulo constant loops and the target modulo the coordinate axes gives the corresponding naturality square for the relative integral coproduct $\vee_{\mathrm{GH}}$. The source projection is an isomorphism in positive degrees, and the inclusion in Lemma~\ref{lem:h1-c0-comparison} induces isomorphisms on the relative source and target by excision and the relative K\"unneth theorem. The inclusions commute with postcomposition by $f$, so the relative square also commutes in strong $H^1$.
 
 To pass from $\Z$ to $\Ftwo$, recall that the integral based-loop homology $H_j(\Omega_p P;\Z)$ is finitely generated and torsion-free in every degree $j\ge 0$: for $P=S^n$, James's theorem~\cite{James1955} identifies $H_*(\Omega_p S^n;\Z)$ with a polynomial/tensor algebra on one degree-$(n-1)$ generator (rank $1$ in multiples of $n-1$, zero otherwise); for $P=\CP^m$, $\HP^m$, or $\OP^2$, Chen--Deng--Zhang~\cite[Lemma~2.10]{CDZ2026v2} proves that $H_*(\Omega_p P;\Z)$ is free abelian of finite rank (in fact, rank at most $1$) in every degree. Because $\Omega f\colon \Omega_q M\to \Omega_p P$ is a homotopy equivalence (Lemma~\ref{lem:smooth-he}(c)), $H_j(\Omega_q M;\Z)$ and the reduced homology $\widetilde H_j(\Omega_q M;\Z)$ are also free abelian of finite rank in every degree $j\ge 0$. By the relative K\"unneth theorem (noting that $\{c_q\}\hookrightarrow \Omega_q M$ is a cofibration since $\Omega_q M$ is a Hilbert manifold, or taking a contractible neighborhood of $c_q$), the output relative integral homology
 \[
@@ -267,6 +312,7 @@ To pass from $\Z$ to $\Ftwo$, recall that the integral based-loop homology $H_j(
 \]
 is likewise free abelian in every degree (and similarly for $P$). Therefore the $\operatorname{Tor}_1^\Z(-,\Ftwo)$ terms in the universal coefficient theorem vanish for both the input and output pairs, so mod-$2$ reduction $\rho_2\colon H_*(-;\Z)\to H_*(-;\Ftwo)$ is surjective on both $M$ and $P$. Because cross product, cap product, and the Thom cocycle of an oriented point (obtained by restricting the diagonal Thom cocycle $\Theta_Y$ to $Y\times\{y_0\}$) commute with mod-$2$ reduction at the chain level, $\vee_{\mathrm{GH}}$ commutes with $\rho_2$.
 
+% formal-claim-begin: gh-coefficient-lift
 Now fix $\alpha\in H^p(\Omega_p P;\Ftwo)$ and $\beta\in H^q(\Omega_p P;\Ftwo)$ with $p,q>0$, and any $z\in H_{p+q+n-1}(\Omega_q M;\Ftwo)$. Choose an integral lift $\tilde z\in H_{p+q+n-1}(\Omega_q M;\Z)$ with $\rho_2(\tilde z)=z$. By the integral commutative square and mod-$2$ reduction,
 \[
  (\Omega f\times\Omega f)_*\bigl(\vee_{\mathrm{GH}}(z)\bigr)
@@ -284,11 +330,14 @@ Evaluating~\eqref{eq:gh-kronecker} and using naturality of the Kronecker pairing
  &= \bigl\langle (\Omega f)^*\alpha \gh (\Omega f)^*\beta,\, z\bigr\rangle.
 \end{align*}
 Since $H_{p+q+n-1}(\Omega_q M;\Ftwo)$ is finite-dimensional over the field $\Ftwo$, nondegeneracy of the Kronecker pairing yields~\eqref{eq:gh-natural}.
+% formal-claim-end: gh-coefficient-lift
 \end{proof}
+% scope-claim-end: paper-gh-naturality-proof
 
 \subsection{Pontryagin ring, diagonal primitivity, and GH powers on \texorpdfstring{$\Omega_q M$}{Omega\_q M}}\label{subsec:based-algebra}
 With Proposition~\ref{prop:gh-naturality} in place, we transport the explicit basis and product formulas of Chen--Deng--Zhang~\cite[\S2.3]{CDZ2026v2} to $\Omega_q M$.
 
+% scope-claim-begin: paper-based-algebra
 \begin{proposition}\label{prop:based-algebra}
 Let $e,\nu$ and $\lambda_r=r\nu-(n-1)=e+(r-1)\nu$ ($r\ge 1$) be the parameters from Table~\ref{tab:invariants} associated with $P$. There exist homology classes $u\in H_e(\Omega_q M;\Ftwo)$ and $y\in H_\nu(\Omega_q M;\Ftwo)$ such that:
 \begin{enumerate}
@@ -302,38 +351,51 @@ Let $e,\nu$ and $\lambda_r=r\nu-(n-1)=e+(r-1)\nu$ ($r\ge 1$) be the parameters f
  \]
  In both cases, $\{y^k, uy^k\}_{k\ge 0}$ forms an $\Ftwo$-basis of $H_*(\Omega_q M;\Ftwo)$ concentrated in degrees $k\nu$ and $k\nu+e$, and every nonzero homology group has rank at most one over $\Ftwo$ (with $y^0=1$ generating $H_0(\Omega_q M;\Ftwo)$).
  \item[\textup{(b)}] Let $\beta=(u)^\vee\in H^e(\Omega_q M;\Ftwo)$ be the dual class satisfying $\langle\beta, u\rangle=1$. Under the ordinary diagonal cap product $\cap$ on $\Omega_q M$,
+% scope-claim-begin: paper-geometric-cap-identity
  \begin{equation}\label{eq:cap-identity}
   \beta\cap (uy^k) = y^k \qquad (k\ge 0).
  \end{equation}
+% scope-claim-end: paper-geometric-cap-identity
  \item[\textup{(c)}] Set $\theta=\beta\in H^e(\Omega_q M;\Ftwo)$ and $\vartheta_j=(y^j)^\vee\in H^{j\nu}(\Omega_q M;\Ftwo)$ for $j\ge 1$. For all integers $r,s\ge 1$,
+% scope-claim-begin: paper-geometric-gh-powers
  \begin{equation}\label{eq:gh-powers}
  \begin{aligned}
   \theta^{\gh r} &= (uy^{r-1})^\vee, &\qquad \lvert\theta^{\gh r}\rvert &= \lambda_r = r\nu-(n-1) > 0,\\
   \theta^{\gh r}\gh\theta^{\gh s} &= \theta^{\gh(r+s)}, &\qquad \theta^{\gh r}\gh\vartheta_1 &= \vartheta_{r+1}.
  \end{aligned}
  \end{equation}
+% scope-claim-end: paper-geometric-gh-powers
 \end{enumerate}
 \end{proposition}
+% scope-claim-end: paper-based-algebra
 
+% scope-claim-begin: paper-based-algebra-proof
 \begin{proof}
 For~(a), on $P$ the mod-$2$ Pontryagin algebra is $\Ftwo[\bar v]$ with $\lvert\bar v\rvert=n-1$ when $P=S^n$~\cite{James1955} (also~\cite[\S2.3]{CDZ2026v2}), and $\Lambda(\bar u)\otimes\Ftwo[\bar y]$ with $\lvert\bar u\rvert=e$, $\lvert\bar y\rvert=\nu$ when $P\in\{\CP^m,\HP^m\ (m\ge 2),\ \OP^2\}$~\cite[Lemma~2.10]{CDZ2026v2}. By Lemma~\ref{lem:smooth-he}(b)--(c), $(\Omega f)_*\colon H_*(\Omega_q M;\Ftwo)\xrightarrow{\cong} H_*(\Omega_p P;\Ftwo)$ is an isomorphism of Pontryagin rings. Taking $u,y$ (and $v$ in the sphere case) to be the preimages of $\bar u,\bar y$ (and $\bar v$) under $(\Omega f)_*$ proves~(a). In the projective/Cayley cases ($m\ge 2$ for $\CP^m,\HP^m$, and $m=2$ for $\OP^2$), Table~\ref{tab:invariants} gives $0<e<\nu$, and in the sphere case $\nu=2e>e>0$; hence the degrees $\{k\nu\}_{k\ge 0}$ and $\{k\nu+e\}_{k\ge 0}$ are pairwise distinct, so $\dim_{\Ftwo} H_j(\Omega_q M;\Ftwo)\le 1$ for every $j\ge 0$.
 
 For~(b), let $\Delta\colon H_*(\Omega_q M;\Ftwo)\to H_*(\Omega_q M;\Ftwo)\otimes_{\Ftwo} H_*(\Omega_q M;\Ftwo)$ be the ordinary diagonal coproduct induced by $\gamma\mapsto (\gamma,\gamma)$, which makes $H_*(\Omega_q M;\Ftwo)$ a graded Hopf algebra over $\Ftwo$ (since $\Delta$ commutes with concatenation $*$). Note that by definition of the cap product, $\langle\alpha, \beta\cap \xi\rangle = \langle\beta\cup\alpha,\xi\rangle = (\beta\otimes\alpha)(\Delta\xi)$, so $\beta\cap\xi$ is obtained by applying $\beta\otimes \id$ to $\Delta\xi$.
 \begin{itemize}
+% formal-claim-begin: sphere-odd-coefficient
  \item If $P=S^n$ ($n\ge 2$), $u=v$ has the lowest positive degree $e=n-1$, so $v$ is diagonal-primitive: $\Delta(v)=v\otimes 1 + 1\otimes v$. Because $\Delta$ is an algebra homomorphism and $u y^k = v^{2k+1}$, the component of $\Delta(v^{2k+1})=(v\otimes 1+1\otimes v)^{2k+1}$ in bidegree $(e, 2ke)$ is $(2k+1)\,v\otimes v^{2k}\equiv 1\cdot v\otimes y^k\pmod 2$. Applying $\beta\otimes\id$ yields $\beta\cap(uy^k)=y^k$.
- \item If $P\in\{\CP^m\ (m\ge 2),\ \HP^m\ (m\ge 2),\ \OP^2\}$, $u$ again has the lowest positive degree $e$, so $\Delta(u)=u\otimes 1+1\otimes u$. For $y$ of degree $\nu$, any nontrivial reduced diagonal term in $\Delta(y)-y\otimes 1-1\otimes y$ would lie in $H_a(\Omega_q M;\Ftwo)\otimes H_b(\Omega_q M;\Ftwo)$ with $a,b>0$ and $a+b=\nu$. By~(a), every positive degree with nonzero homology has the form $k\nu$ or $k\nu+e$ ($k\ge 0$). Since $a,b>0$ and $a+b=\nu$, neither $a$ nor $b$ can be a positive multiple of $\nu$, which forces $a=b=e$; however, setting $d_\eta=2,4,8$ respectively, Table~\ref{tab:invariants} gives
+% formal-claim-end: sphere-odd-coefficient
+% formal-claim-begin: projective-degree-arithmetic
+ \item If $P\in\{\CP^m\ (m\ge 2),\ \HP^m\ (m\ge 2),\ \OP^2\}$, $u$ again has the lowest positive degree $e$, so $\Delta(u)=u\otimes 1+1\otimes u$. For $y$ of degree $\nu$, any nontrivial reduced diagonal term in $\Delta(y)-y\otimes 1-1\otimes y$ would lie in $H_a(\Omega_q M;\Ftwo)\otimes H_b(\Omega_q M;\Ftwo)$ with $a,b>0$ and $a+b=\nu$. By~(a), every positive degree with nonzero homology has the form $k\nu$ or $k\nu+e$ ($k\ge 0$). Since $a,b>0$ and $a+b=\nu$, both degrees lie strictly below $\nu$. The two degree columns therefore force $a=b=e$. For $d_\eta=2,4,8$, respectively, Table~\ref{tab:invariants} gives
  \[
   \nu - 2e = (m d_\eta + d_\eta - 2) - 2(d_\eta - 1) = (m-1)d_\eta > 0 \qquad (m\ge 2).
  \]
  Thus $2e<\nu$, so no such split exists and $y$ is also diagonal-primitive: $\Delta(y)=y\otimes 1+1\otimes y$. Since $\Delta$ is an algebra map, $\Delta(uy^k)=(u\otimes 1+1\otimes u)(y\otimes 1+1\otimes y)^k$. Because $H_e(\Omega_q M;\Ftwo)$ is spanned by $u$ and $0<e<\nu$, the only term of left-factor degree $e$ in this expansion is $u\otimes y^k$ (any term containing $y$ in the left factor has left degree $\ge \nu > e$). Applying $\beta\otimes\id$ gives $\beta\cap(uy^k)=y^k$ for all $k\ge 0$.
+% formal-claim-end: projective-degree-arithmetic
 \end{itemize}
 
 For~(c), Chen--Deng--Zhang~\cite[Proposition~2.11]{CDZ2026v2} proves that on the standard model $P$, the corresponding classes $\bar\theta=\bar u^\vee$ and $\bar\vartheta_j=(\bar y^j)^\vee$ satisfy $\bar\theta^{\gh r}=(\bar u\bar y^{r-1})^\vee$, $\bar\theta^{\gh r}\gh\bar\theta^{\gh s}=\bar\theta^{\gh(r+s)}$ (by associativity of $\gh$~\cite{GoreskyHingston2009,Clivio2025v1}), and $\bar\theta^{\gh r}\gh\bar\vartheta_1=\bar\vartheta_{r+1}$ for all $r,s\ge 1$. (Note that the symmetric metric on $P$ is used in~\cite[Proposition~2.11]{CDZ2026v2} solely to compute these unfiltered cohomology classes.) Pulling back via $(\Omega f)^*$ and applying Proposition~\ref{prop:gh-naturality} yields~\eqref{eq:gh-powers} immediately, since $(\Omega f)^*(\bar u\bar y^{r-1})^\vee = (uy^{r-1})^\vee$ and $(\Omega f)^*\bar\vartheta_j = \vartheta_j$.
 \end{proof}
+% scope-claim-end: paper-based-algebra-proof
 
+% scope-claim-begin: paper-two-products
 \begin{remark}
 Two distinct products appear in Proposition~\ref{prop:based-algebra}: the ordinary cup/cap pairing from the diagonal $\Delta$ in~(b), and the based Goresky--Hingston product $\gh$ in~(c). In Section~\ref{sec:based-filling}, the former provides the bracket $c_{r-1}\le t_r\le c_{r-1}+c_u$, while the latter provides the threshold quasi-superadditivity $t_{r+s}\ge t_r+t_s-\kappa$ and the left-cut pairing in degree $\nu$.
 \end{remark}
+% scope-claim-end: paper-two-products
 
 \section{Intrinsic Cutting, Critical Bands, Unit Recovery, and Uniform Filling}\label{sec:based-filling}
 
@@ -353,16 +415,21 @@ In terms of the classes $u,y,\theta$ from Proposition~\ref{prop:based-algebra}, 
  c_0 = 0,\qquad c_r = c(y^r)\quad (r\ge 1),\qquad c_u = c(u),\qquad t_r = t(\theta^{\gh r})\quad (r\ge 1).
 \]
 
+% scope-claim-begin: paper-threshold-positive
 \begin{lemma}[Positive lower bound on thresholds]\label{lem:threshold-pos}
 There exists $\varepsilon_0>0$ (depending only on $(M,g)$ and $q$) such that $t(\alpha)\ge \varepsilon_0$ for every $\alpha\in H^p(\Omega_q M;\Ftwo)$ with $p>0$. In particular, $t_r\ge \varepsilon_0>0$ for all $r\ge 1$.
 \end{lemma}
+% scope-claim-end: paper-threshold-positive
 
+% scope-claim-begin: paper-threshold-positive-proof
 \begin{proof}
 Choose $\varepsilon_0>0$ strictly smaller than the injectivity radius $\operatorname{inj}(M,g)$ at $q$. Any loop $\gamma\in \Omega_q^{<\varepsilon_0} M$ remains strictly inside the geodesic normal ball $B_g(q,\varepsilon_0)$, where radial geodesic contraction $(s,\gamma)\mapsto \exp_q((1-s)\exp_q^{-1}(\gamma(-)))$ defines a strong-$H^1$ homotopy in $\Omega_q M$ from the inclusion $\iota\colon \Omega_q^{<\varepsilon_0} M\hookrightarrow \Omega_q M$ to the constant map $c_q$. Therefore $\iota_*\colon H_p(\Omega_q^{<\varepsilon_0} M;\Ftwo)\to H_p(\Omega_q M;\Ftwo)$ is the zero map for every $p>0$. By $\Ftwo$-duality, $\iota^*\colon H^p(\Omega_q M;\Ftwo)\to H^p(\Omega_q^{<\varepsilon_0} M;\Ftwo)$ is also zero, so the cohomology long exact sequence of $(\Omega_q M, \Omega_q^{<\varepsilon_0} M)$ implies that every class $\alpha\in H^p(\Omega_q M;\Ftwo)$ ($p>0$) lifts to $H^p(\Omega_q M, \Omega_q^{<\varepsilon_0} M;\Ftwo)$ and hence admits a cocycle representative vanishing on $C_p(\Omega_q^{<\varepsilon_0} M;\Ftwo)$.
 \end{proof}
+% scope-claim-end: paper-threshold-positive-proof
 
 We next record the finite-diagram cut-square package of Chen--Deng--Zhang~\cite[Proposition~2.8]{CDZ2026v2}, whose hypotheses require only that the ambient manifold $(M,g)$ be a closed smooth simply connected Riemannian manifold of dimension $n\ge 2$. Let us recall what a \emph{finite diagram}~\cite[Definition~2.2]{CDZ2026v2} means: it is a finite subset $\mathcal{D}\subset C_*(\Omega_q M;\Ftwo)$ of normalized singular chains closed under taking boundaries $\partial$, together with a finite collection of pairs $(x,z')\in \mathcal{D}\times\mathcal{D}$ of cycles for which one wishes to construct cut-square homotopies.
 
+% scope-claim-begin: paper-finite-cut
 \begin{proposition}[Finite-diagram cut operations; {\cite[Proposition~2.8]{CDZ2026v2}}]\label{prop:cdz-cut}
 Let $(M,g)$ be a closed simply connected Riemannian manifold of dimension $n\ge 2$. There exists a metric constant $\kappa>0$ depending only on $(M,g)$ (specifically, on the choice of diagonal tubular neighborhood and short geodesic connecting arcs, and independent of homology degree, cocycles, chain supports, and subdivision order) with the following property. Given any finite diagram $\mathcal{D}\subset C_*(\Omega_q M;\Ftwo)$ and any normalized cocycle $T\in C^p(\Omega_q M;\Ftwo)$ of degree $p>0$ vanishing on $C_p(\Omega_q^{<\ell_T} M;\Ftwo)$ for some $\ell_T>0$, set $Q=n+p-1$. After passing to a sufficiently fine iterated barycentric subdivision $\mathcal{D}'$ of $\mathcal{D}$ (connected to $\mathcal{D}$ by support-preserving subdivision prisms), there exist linear left and right cut operators
 \[
@@ -377,19 +444,25 @@ Let $(M,g)$ be a closed simply connected Riemannian manifold of dimension $n\ge 
   \langle S, D_T^L z\rangle = \bigl\langle [T]\gh [S],\, [z]\bigr\rangle.
  \]
  \item[\textup{(4)}] \textup{(Cut-square homotopy)} For every specified pair of cycles $(x,z')$ in $\mathcal{D}$ with $\deg x > p$, $\deg z' > p$, $\supp x \subset \Omega_q^{<a} M$, and $\supp z' \subset \Omega_q^{<a'} M$, writing $\tilde x, \tilde z'$ for their subdivided representatives in $\mathcal{D}'$ (which retain supports in $\Omega_q^{<a} M$ and $\Omega_q^{<a'} M$),
+% scope-claim-begin: paper-geometric-cut-square
  \begin{equation}\label{eq:cut-square}
   \partial H_T(\tilde x,\tilde z') = D_T^R(\tilde z') * \tilde x + \tilde z' * D_T^L(\tilde x),\qquad
   \supp H_T(\tilde x,\tilde z') \subset \Omega_q^{<a+a'-\ell_T+\kappa} M.
  \end{equation}
+% scope-claim-end: paper-geometric-cut-square
 \end{enumerate}
 \end{proposition}
+% scope-claim-end: paper-finite-cut
 
+% scope-claim-begin: paper-geometric-cut-construction
 \begin{remark}[Geometric origin of Proposition~\ref{prop:cdz-cut}]
 In~\cite[\S\S2.1--2.2]{CDZ2026v2}, one chooses a diagonal Thom cocycle in a tubular neighborhood of width smaller than the convexity radius of $(M,g)$, applies two cap products on $[0,1]\times[0,1]$ after shuffling the factors of a uniformly subdivided normalized chain diagram, and closes the cut segments using short geodesic arcs at $q$. Evaluations at the endpoints $t=0,1$ are constant maps, so any normalized positive-degree Thom cocycle vanishes on those faces; on the $s=1$ and $t=0$ boundary faces of the cut square, an omitted factor drops the simplex dimension below $p+1$, so normalization kills those faces whenever $\deg x > p$ and $\deg z' > p$. The remaining two faces adjust the concatenation time slots and match $D_T^R(z')*x + z'*D_T^L(x)$ via support-preserving subdivision prisms. Crucially, the required subdivision depth may depend on the finite diagram $\mathcal{D}$, whereas $\kappa$ does not.
 \end{remark}
+% scope-claim-end: paper-geometric-cut-construction
 
 \subsection{Critical-level bands, positive slope, and unit recovery}\label{subsec:bands-unit}
 
+% scope-claim-begin: paper-geometric-bands
 \begin{lemma}[Critical-level and threshold bands, positive slope, and based spectral window; cf.\ {\cite[Lemmas~2.12--2.15]{CDZ2026v2}}]\label{lem:bands}
 Let $\kappa>0$ be the cut constant from Proposition~\ref{prop:cdz-cut}. Then:
 \begin{enumerate}
@@ -400,21 +473,29 @@ Let $\kappa>0$ be the cut constant from Proposition~\ref{prop:cdz-cut}. Then:
   t_r = c(uy^{r-1}),
  \]
  and consequently
+% scope-claim-begin: paper-geometric-bracket-gap
+% formal-claim-begin: critical-gap
  \begin{equation}\label{eq:bracket-gap}
   c_{r-1}\le t_r \le c_{r-1}+c_u,\qquad
   c_r - t_r \le c_1,\qquad
   t_{r+s}\ge t_r + t_s - \kappa.
  \end{equation}
+% formal-claim-end: critical-gap
+% scope-claim-end: paper-geometric-bracket-gap
  \item[\textup{(b)}] The normalized sequences $c_r/r$ and $t_r/r$ converge to a common limit $\mu\in\R$, and for every integer $r\ge 1$,
+% scope-claim-begin: paper-geometric-band-conclusion
  \begin{equation}\label{eq:bands}
   r\mu \le c_r \le r\mu + c_1 + \kappa,\qquad
   r\mu - c_1 \le t_r \le r\mu + \kappa.
  \end{equation}
+% scope-claim-end: paper-geometric-band-conclusion
  \item[\textup{(c)}] Fix any $0<r_0<\operatorname{conv}(M,g)$. For every nonzero homology class $\xi\in H_j(\Omega_q M;\Ftwo)$, $c(\xi)\ge r_0 j/n$. In particular, $\mu \ge r_0 \nu/n > 0$ and $\chi\coloneqq \mu/\nu \ge r_0/n > 0$.
  \item[\textup{(d)}] Setting $C_{\mathrm{based}} \coloneqq c_1 + \kappa + c_u + \chi e$, every nonzero class $\xi\in H_j(\Omega_q M;\Ftwo)$ ($j\ge 0$) satisfies $\lvert c(\xi)-\chi j\rvert \le C_{\mathrm{based}}$. Consequently, $H_j(\Omega_q^{<a} M;\Ftwo)\to H_j(\Omega_q M;\Ftwo)$ is zero for $a<\chi j - C_{\mathrm{based}}$ and surjective for $a>\chi j + C_{\mathrm{based}}$.
 \end{enumerate}
 \end{lemma}
+% scope-claim-end: paper-geometric-bands
 
+% scope-claim-begin: paper-geometric-bands-proof
 \begin{proof}
 (a) Concatenation $*$ adds loop lengths: $\ell(\gamma_1*\gamma_2)=\ell(\gamma_1)+\ell(\gamma_2)$, so cycles supported in $\Omega_q^{<a}$ and $\Omega_q^{<a'}$ concatenate to a cycle in $\Omega_q^{<a+a'}$. This yields subadditivity $c_{r+s}\le c_r+c_s$ and $c(uy^k)\le c_k + c_u$. For the reverse inequality $c_k\le c(uy^k)$, Proposition~\ref{prop:based-algebra}(b) gives $\beta\cap(uy^k)=y^k$, and the diagonal cap product $\beta\cap(-)$ does not enlarge supports (any simplex in $\Omega_q^{<a} M$ has all faces in $\Omega_q^{<a} M$), so any representative of $uy^k$ in $\Omega_q^{<a} M$ caps to a representative of $y^k$ in $\Omega_q^{<a} M$.
 
@@ -428,10 +509,15 @@ To prove $t_{r+s}\ge t_r + t_s - \kappa$, fix any $0<l_1<t_r$ and $0<l_2<t_s$. C
 \]
 Hence $\theta^{\gh(r+s)}$ restricts to $0$ on $\Omega_q^{<a} M$, giving $t_{r+s}\ge a = l_1+l_2-\kappa$. Letting $l_1\uparrow t_r$ and $l_2\uparrow t_s$ yields $t_{r+s}\ge t_r + t_s - \kappa$.
 
+% formal-claim-begin: fekete-bands
 (b) Because $c_0=0$, $c_r\ge 0$, and $c_{r+s}\le c_r+c_s$, Fekete's subadditive lemma~\cite{Fekete1923} shows that $\mu\coloneqq \lim_{r\to\infty} c_r/r = \inf_{r\ge 1} c_r/r\ge 0$ exists, so $r\mu\le c_r$ for all $r\ge 1$. From $c_k\le t_{k+1}\le c_k + c_u$ for all $k\ge 0$, dividing by $k+1$ and letting $k\to\infty$ forces $\lim_{r\to\infty} t_r/r = \mu$. Define $u_0=0$ and $u_r = \kappa - t_r$ for $r\ge 1$. By $t_{r+s}\ge t_r+t_s-\kappa$, the sequence $(u_r)_{r\ge 0}$ is subadditive on $\N$ with $\lim_{r\to\infty} u_r/r = -\mu$, so Fekete's lemma applied to $u_r$ gives $-\mu = \inf_{r\ge 1} u_r/r \le (\kappa - t_r)/r$, i.e., $t_r\le r\mu + \kappa$ for all $r\ge 1$. Combining these two bounds with $c_r - t_r \le c_1$ from~(a) gives $c_r \le t_r + c_1 \le r\mu + c_1 + \kappa$ and $t_r \ge c_r - c_1 \ge r\mu - c_1$, establishing~\eqref{eq:bands}.
+% formal-claim-end: fekete-bands
 
-(c) For $0<r_0<\operatorname{conv}(M,g)$ and any $\delta>0$, Chen--Deng--Zhang~\cite[Lemma~2.13 and Appendix~A]{CDZ2026v2} construct a strong-$H^1$ regularized reparametrization homotopy on $\Omega_q M$ by integrating the normalized speed density $(1-s)+s(\lvert\dot\gamma\rvert_g+\delta)/(\ell(\gamma)+\delta)$: this homotopy fixes $q$, fixes constant loops, preserves $\ell(\gamma)$, never increases energy, and carries any loop $\gamma\in \Omega_q^{<a} M$ to a loop with speed $\le \ell(\gamma)+\delta < a+\delta$. (As noted in~\cite[Appendix~A]{CDZ2026v2}, the strong-$H^1$ continuity of this reparametrization uses only one-dimensional change of variables, uniform positive lower bounds on forward clock derivatives, uniform Lipschitz bounds on inverse clocks, $L^2$ convergence, and Euclidean embedding, hence applies verbatim to $(M,g)$.) Taking $N=\lfloor (a+\delta)/r_0\rfloor + 1$, every subinterval $[k/N,(k+1)/N]$ of a reparametrized loop has length $<r_0$, so the polygonalization $P_N$~\cite[Lemma~2.14]{CDZ2026v2} is homotopy equivalent in $\Omega_q^{<a+\delta} M$ to a chain factored through the $n(N-1)$-dimensional open manifold of based $N$-gons in $M^{N-1}$ with consecutive distances $<r_0$~\cite[Lemma~2.15]{CDZ2026v2}. If $j>n(N-1)$, any $j$-cycle in this $n(N-1)$-dimensional manifold is homologous to $0$ (in fact, every singular $j$-cycle in an $n(N-1)$-manifold is zero in $H_j$); thus if $\xi\in H_j(\Omega_q M;\Ftwo)$ is nonzero and representable in $\Omega_q^{<a} M$, we must have $j\le n(N-1)\le n(a+\delta)/r_0$. Letting $\delta\downarrow 0$ and $a\downarrow c(\xi)$ gives $c(\xi)\ge r_0 j/n$. Specializing to $\xi=y^r$ (of degree $r\nu$) and dividing by $r$ gives $\mu = \lim_{r\to\infty} c_r/r \ge r_0\nu/n > 0$.
+% formal-claim-begin: positive-slope-limit
+(c) For $0<r_0<\operatorname{conv}(M,g)$ and any $\delta>0$, Chen--Deng--Zhang~\cite[Lemma~2.13 and Appendix~A]{CDZ2026v2} construct a strong-$H^1$ regularized reparametrization homotopy on $\Omega_q M$ by integrating the normalized speed density $(1-s)+s(\lvert\dot\gamma\rvert_g+\delta)/(\ell(\gamma)+\delta)$: this homotopy fixes $q$, fixes constant loops, preserves $\ell(\gamma)$, never increases energy, and carries any loop $\gamma\in \Omega_q^{<a} M$ to a loop with speed $\le \ell(\gamma)+\delta < a+\delta$. (As noted in~\cite[Appendix~A]{CDZ2026v2}, the strong-$H^1$ continuity of this reparametrization uses only one-dimensional change of variables, uniform positive lower bounds on forward clock derivatives, uniform Lipschitz bounds on inverse clocks, $L^2$ convergence, and Euclidean embedding, hence applies verbatim to $(M,g)$.) Taking $N=\lfloor (a+\delta)/r_0\rfloor + 1$, every subinterval $[k/N,(k+1)/N]$ of a reparametrized loop has length $<r_0$, so the polygonalization $P_N$~\cite[Lemma~2.14]{CDZ2026v2} is homotopy equivalent in $\Omega_q^{<a+\delta} M$ to a chain factored through the $n(N-1)$-dimensional open manifold of based $N$-gons in $M^{N-1}$ with consecutive distances $<r_0$~\cite[Lemma~2.15]{CDZ2026v2}. If $j>n(N-1)$, any $j$-cycle in this $n(N-1)$-dimensional manifold is homologous to $0$ (in fact, every singular $j$-cycle in an $n(N-1)$-manifold is zero in $H_j$); Thus a nonzero $\xi\in H_j(\Omega_q M;\Ftwo)$ representable in $\Omega_q^{<a} M$ satisfies $j\le n(N-1)\le n(a+\delta)/r_0$. Letting $\delta\downarrow 0$ and $a\downarrow c(\xi)$ gives $c(\xi)\ge r_0 j/n$. Specializing to $\xi=y^r$ (of degree $r\nu$) and dividing by $r$ gives $\mu = \lim_{r\to\infty} c_r/r \ge r_0\nu/n > 0$.
+% formal-claim-end: positive-slope-limit
 
+% formal-claim-begin: two-column-window
 (d) By Proposition~\ref{prop:based-algebra}(a), every nonzero homogeneous class $\xi$ in $H_j(\Omega_q M;\Ftwo)$ is either $y^k$ (degree $j=k\nu$) or $uy^k$ (degree $j=k\nu+e$) for some $k\ge 0$. For $k=0$, $c(1)=0=\chi\cdot 0$ and $0\le c(u)=c_u$, so $\lvert c(u)-\chi e\rvert \le \max(c_u, \chi e)\le C_{\mathrm{based}}$ (note $c_1\ge 0$, $\kappa>0$, $c_u\ge 0$, $\chi e>0$). For $k\ge 1$,~\eqref{eq:bands} gives
 \[
  k\nu\cdot\chi = k\mu \le c_k \le k\mu + c_1 + \kappa,
@@ -441,14 +527,19 @@ and $c_k\le c(uy^k)\le c_k + c_u$ from~(a) gives
  (k\nu+e)\chi - \chi e = k\mu \le c(uy^k) \le k\mu + c_1 + \kappa + c_u = (k\nu+e)\chi + (c_1+\kappa+c_u-\chi e),
 \]
 so in all cases $\lvert c(\xi)-\chi j\rvert \le C_{\mathrm{based}}$. Because $H_j(\Omega_q M;\Ftwo)$ has rank at most $1$ in every degree $j$, the map $H_j(\Omega_q^{<a} M;\Ftwo)\to H_j(\Omega_q M;\Ftwo)$ vanishes when $a<\chi j - C_{\mathrm{based}}$ and is surjective when $a>\chi j + C_{\mathrm{based}}$ (automatically when $H_j(\Omega_q M;\Ftwo)=0$).
+% formal-claim-end: two-column-window
 \end{proof}
+% scope-claim-end: paper-geometric-bands-proof
 
-The next lemma is the key target-metric step of~\cite[Lemma~2.16]{CDZ2026v2}: positive-degree cohomology pairings alone cannot detect degree-$0$ classes, so the homology class of a right cut $D_T^R(Y_r)$ in $H_0(\Omega_q M;\Ftwo)$ must be identified via the cut square $(Y_{r+1},Y_r)$ inside a single finite diagram.
+The cut square for $(Y_{r+1},Y_r)$ in a single finite diagram identifies the degree-$0$ class of the right cut $D_T^R(Y_r)$ in $H_0(\Omega_q M;\Ftwo)$. We use this degree-$0$ argument from~\cite[Lemma~2.16]{CDZ2026v2} alongside the positive-degree pairing identity.
 
+% scope-claim-begin: paper-geometric-unit
 \begin{lemma}[Degree-$0$ unit recovery on $(M,g)$; cf.\ {\cite[Lemma~2.16]{CDZ2026v2}}]\label{lem:unit}
 Fix $r\ge 1$. Let $T\in C^{\lambda_r}(\Omega_q M;\Ftwo)$ be a normalized cocycle representing $\theta^{\gh r}$ with vanishing threshold $\ell_T>0$, and let $Y_r\in C_{r\nu}(\Omega_q M;\Ftwo)$ and $Y_{r+1}\in C_{(r+1)\nu}(\Omega_q M;\Ftwo)$ be cycles representing $y^r$ and $y^{r+1}$. In any finite diagram containing $Y_r, Y_{r+1}$ and the pair $(Y_{r+1}, Y_r)$, the right cut $D_T^R(Y_r)\in C_0(\Omega_q M;\Ftwo)$ represents the degree-$0$ identity $[1]\in H_0(\Omega_q M;\Ftwo)$ (i.e., $D_T^R(Y_r) + 1$ is a boundary in $C_0(\Omega_q M;\Ftwo)$).
 \end{lemma}
+% scope-claim-end: paper-geometric-unit
 
+% scope-claim-begin: paper-geometric-unit-proof
 \begin{proof}
 Here $p=\deg T = \lambda_r = r\nu-(n-1) > 0$ and the cut degree shift is $Q=n+p-1=r\nu$. Thus $D_T^L(Y_{r+1})$ has degree $(r+1)\nu - r\nu = \nu > 0$, and $D_T^R(Y_r)$ has degree $r\nu - r\nu = 0$. Note also that since $n\ge 2$ and $r\ge 1$, both inputs satisfy $\deg Y_r = r\nu > r\nu - (n-1) = p$ and $\deg Y_{r+1} = (r+1)\nu > p$.
 
@@ -460,6 +551,7 @@ By Proposition~\ref{prop:cdz-cut}(3) applied to any normalized cocycle $S\in C^\
 \]
 where $\widetilde Y_r,\widetilde Y_{r+1}$ denote the subdivided representatives of $Y_r,Y_{r+1}$ in $\mathcal{D}'$. Since $H_\nu(\Omega_q M;\Ftwo)$ is one-dimensional over $\Ftwo$ spanned by $y$, this forces $[D_T^L(\widetilde Y_{r+1})] = y$.
 
+% formal-claim-begin: cut-unit-algebra
 Because $M$ is simply connected, $\Omega_q M$ is path-connected, so $H_0(\Omega_q M;\Ftwo)=\Ftwo[1]$ where $1$ denotes the $0$-chain supported at the constant loop $c_q$. Hence $[D_T^R(\widetilde Y_r)] = s[1]$ for some scalar $s\in\Ftwo$. Applying Proposition~\ref{prop:cdz-cut}(4) to the cut square $H_T(\widetilde Y_{r+1}, \widetilde Y_r)$ gives
 \[
  \partial H_T(\widetilde Y_{r+1}, \widetilde Y_r) = D_T^R(\widetilde Y_r)*\widetilde Y_{r+1} + \widetilde Y_r*D_T^L(\widetilde Y_{r+1})
@@ -470,11 +562,14 @@ in $C_{(r+1)\nu}(\Omega_q M;\Ftwo)$. Passing to homology in $H_{(r+1)\nu}(\Omega
  = s\,[1]\cdot y^{r+1} + y^r\cdot y = (s+1)\, y^{r+1}.
 \]
 Since $y^{r+1}\ne 0$ in $H_{(r+1)\nu}(\Omega_q M;\Ftwo)$ by Proposition~\ref{prop:based-algebra}(a), we obtain $s=1\in\Ftwo$, so $D_T^R(Y_r)+1$ is a boundary.
+% formal-claim-end: cut-unit-algebra
 \end{proof}
+% scope-claim-end: paper-geometric-unit-proof
 
 \subsection{Fixed-degree filling and degree-independent length compensation}\label{subsec:uniform-filling}
 To fill the remainder cycle of degree $b\in\{0,1,\ldots,\nu-1\}$ after cutting down a high-degree null-homologous cycle, we use the fixed-degree quantitative filling theorem of Block, Manin, and Weinberger~\cite[Theorem~4.1(ii)]{BMW2026GAFA} (see also~\cite[Lemma~2.17]{CDZ2026v2}).
 
+% scope-claim-begin: paper-fixed-degree-filling
 \begin{proposition}[Fixed-degree filling on $(M,g)$; {\cite[Theorem~4.1(ii)]{BMW2026GAFA}}, {\cite[Lemma~2.17]{CDZ2026v2}}]\label{prop:bmw}
 Let $d_0=\operatorname{diam}_g(M)$. There exists a metric constant $S_0>0$ depending only on $(M,g)$ such that every based loop in $\Omega_q M$ of length $\le 2d_0$ can be contracted to $c_q$ in $\Omega_q M$ through loops of length at most its initial length plus $S_0$. Consequently, for each fixed degree $b\ge 0$, setting
 \[
@@ -482,13 +577,19 @@ Let $d_0=\operatorname{diam}_g(M)$. There exists a metric constant $S_0>0$ depen
 \]
 every boundary $z\in C_b(\Omega_q^{<a} M;\Ftwo)$ ($a>0$) that is null-homologous in $\Omega_q M$ admits a filling chain $w\in C_{b+1}(\Omega_q^{<a+C_b} M;\Ftwo)$ with $\partial w = z$.
 \end{proposition}
+% scope-claim-end: paper-fixed-degree-filling
 
+% scope-claim-begin: paper-fixed-degree-filling-proof
 \begin{proof}[Justification of hypotheses on $(M,g)$]
-By compactness of $M$ and the Arzel\`a--Ascoli theorem, the family of constant-speed loops based at $q$ of length $\le 2d_0$ (which have uniformly bounded Lipschitz constant $2d_0$) is compact in the uniform $C^0$ topology. Approximating each loop inside convex balls by a polygonal geodesic loop, choosing a piecewise smooth contraction by simple connectivity of $M$, and interpolating uniformly close bounded-speed loops by pointwise shortest geodesics gives a finite subcover and hence a uniform contraction overshoot $S_0<\infty$. As noted in~\cite[Lemma~2.17]{CDZ2026v2}, the relative-disk skeleton-by-skeleton shortening proof of Block--Manin--Weinberger~\cite[Theorem~4.1(ii)]{BMW2026GAFA} (applied to filling chains of dimension $m_{\mathrm{BMW}}=b+1$) holds verbatim with $\Ftwo$ coefficients in the Lipschitz loop space; given a strong-$H^1$ cycle $z$ in $\Omega_q^{<a} M$ and a global filling $\widehat z$ in $\Omega_q M$, applying polygonalization $P_N$ simultaneously to $z$ and $\widehat z$ (preserving length $<a$), applying the Lipschitz filling to $P_N z$, then applying $P_{N'}$ for a sufficiently fine multiple $N'$ of $N$ (which fixes $P_N z = \partial(\text{filling})$ and produces a strong-$H^1$ chain without increasing length), and finally attaching the length-bounded $H^1$-prism from $z$ to $P_N z$~\cite[Lemma~2.14]{CDZ2026v2} yields a strong-$H^1$ filling $w$ in $\Omega_q^{<a+C_b} M$ (the final $+1$ absorbs the strict-sublevel and prism margins).
+Fix $0<\delta<1$. The length-preserving regularized reparametrization of~\cite[Lemma~2.13]{CDZ2026v2} moves any based $H^1$ loop of length at most $2d_0$ through based $H^1$ loops to a loop with Lipschitz constant at most $2d_0+\delta$. The closed family of all based loops with Lipschitz constant at most $2d_0+1$ is compact in the uniform topology by Arzel\`a--Ascoli. Each member of this family can be contracted through a strong-$H^1$ homotopy by polygonal approximation and simple connectivity. Join the loop to a polygonal approximation on a uniform grid by short-geodesic interpolation. A continuous based contraction of the polygonal loop has a compact image in the uniform loop space. Polygonalize this entire family on a sufficiently fine multiple of the first grid. This fixes the starting polygonal loop and the final constant loop and gives a strong-$H^1$ contraction with bounded length by continuity on the compact parameter interval. Every member sufficiently close in the uniform metric can be joined to that representative by pointwise short-geodesic interpolation. The interpolation is continuous in its parameter in strong $H^1$ for these two fixed loops, and its derivatives in the loop variable are uniformly bounded by a metric multiple of $2d_0+1$, because the short-geodesic interpolation map is smooth with bounded derivatives on a fixed compact neighborhood of the diagonal. Take a finite subcover of these uniform neighborhoods and the maximum of the bounds for their contractions and interpolations. This gives a common absolute length bound, hence an overshoot bound $S_0$.
+
+As noted in~\cite[Lemma~2.17]{CDZ2026v2}, the relative-disk skeleton-by-skeleton shortening proof of Block--Manin--Weinberger~\cite[Theorem~4.1(ii)]{BMW2026GAFA} (applied to filling chains of dimension $m_{\mathrm{BMW}}=b+1$) holds verbatim with $\Ftwo$ coefficients in the Lipschitz loop space; given a strong-$H^1$ cycle $z$ in $\Omega_q^{<a} M$ and a global filling $\widehat z$ in $\Omega_q M$, applying polygonalization $P_N$ simultaneously to $z$ and $\widehat z$ (preserving length $<a$), applying the Lipschitz filling to $P_N z$, then applying $P_{N'}$ for a sufficiently fine multiple $N'$ of $N$ (which fixes $P_N z = \partial(\text{filling})$ and produces a strong-$H^1$ chain without increasing length), and finally attaching the length-bounded $H^1$-prism from $z$ to $P_N z$~\cite[Lemma~2.14]{CDZ2026v2} yields a strong-$H^1$ filling $w$ in $\Omega_q^{<a+C_b} M$ (the final $+1$ absorbs the strict-sublevel and prism margins).
 \end{proof}
+% scope-claim-end: paper-fixed-degree-filling-proof
 
 We now combine Proposition~\ref{prop:cdz-cut}, Lemma~\ref{lem:bands}, Lemma~\ref{lem:unit}, and Proposition~\ref{prop:bmw} to obtain a single degree-independent length filling constant $D_\ell$ on $(M,g)$ across all degrees $j\ge 0$.
 
+% scope-claim-begin: paper-geometric-uniform-filling
 \begin{proposition}[Uniform length filling on $(M,g)$; cf.\ {\cite[Proposition~2.18]{CDZ2026v2}}]\label{prop:uniform-filling}
 Set
 \[
@@ -496,7 +597,9 @@ Set
 \]
 where $\kappa$ is the cut constant from Proposition~\ref{prop:cdz-cut} and $C_b$ are the finitely many fixed-degree filling constants from Proposition~\ref{prop:bmw} for $0\le b<\nu$. Then for every $j\ge 0$, every $a>0$, and every cycle $z\in C_j(\Omega_q^{<a} M;\Ftwo)$ that is a boundary in $C_*(\Omega_q M;\Ftwo)$, there exists $W\in C_{j+1}(\Omega_q^{<a+D_\ell} M;\Ftwo)$ with $\partial W = z$.
 \end{proposition}
+% scope-claim-end: paper-geometric-uniform-filling
 
+% scope-claim-begin: paper-geometric-uniform-filling-proof
 \begin{proof}
 If $j<\nu$, Proposition~\ref{prop:bmw} directly produces $W$ supported in $\Omega_q^{<a+C_j} M\subseteq \Omega_q^{<a+D_\ell} M$. Assume now that $j\ge \nu$, and write $j=r\nu + b$ with integers $r\ge 1$ and $0\le b<\nu$.
 
@@ -524,6 +627,7 @@ Next, by Lemma~\ref{lem:unit} (applied to the pair $(Y_{r+1},Y_r)$ in the same d
 \]
 by~\eqref{eq:bracket-gap}, and $c_1\ge 0$, $\kappa>0$, $\varepsilon>0$. Applying Proposition~\ref{prop:bmw} at degree $0$ therefore yields $v'\in C_1(\Omega_q^{<B+C_0} M;\Ftwo)$ with $\partial v' = D_T^R(Y'_r) + 1$.
 
+% formal-claim-begin: uniform-filling-algebra
 Now form the $(j+1)$-chain
 \[
  W_0 = Y'_r * w + H_T(z', Y'_r) + v' * z' \in C_{j+1}(\Omega_q M;\Ftwo).
@@ -542,7 +646,9 @@ Notice that the new fillings $w$ and $v'$ are chosen \emph{after} fixing the dia
  \item $\supp K_0(z')\subset \Omega_q^{<a} M\subset \Omega_q^{<a+D_\ell} M$ and $\supp S_{\mathrm{prism}}(z)\subset \Omega_q^{<a} M\subset \Omega_q^{<a+D_\ell} M$.
 \end{itemize}
 Thus $W\in C_{j+1}(\Omega_q^{<a+D_\ell} M;\Ftwo)$ with $\partial W = z$, proving uniform filling with the single constant $D_\ell$ for all $j\ge 0$ and $a>0$.
+% formal-claim-end: uniform-filling-algebra
 \end{proof}
+% scope-claim-end: paper-geometric-uniform-filling-proof
 
 \section{Free Loops, Equivariant Pullback, and Proof of Theorem~\ref{thm:main}}\label{sec:free-equivariant}
 
@@ -550,16 +656,21 @@ We now verify the five hypotheses (H1)--(H5) of Theorem~\ref{thm:cdz-criterion} 
 
 \subsection{Promotion from based loops to relative root-energy sublevels}\label{subsec:free-energy}
 
+% scope-claim-begin: paper-geometric-energy
 \begin{proposition}[Verification of (H1) and (H2) on $(M,g)$; cf.\ {\cite[Theorem~3.3 and Corollary~3.4]{CDZ2026v2}}]\label{prop:energy-hypotheses}
 Let $(M,g)$ be as in Theorem~\ref{thm:main}, and let $\chi=\mu/\nu>0$ be the slope from Lemma~\ref{lem:bands}(c). Then there exist constants $D>0$ and $C_{\mathrm{sp}}\ge 0$ (depending on $(M,g)$) such that the open root-energy sublevels $X_a(M)=\{F<a\}\subseteq \Lambda M$ satisfy hypotheses~\textup{(H1)} and~\textup{(H2)} of Theorem~\ref{thm:cdz-criterion}.
 \end{proposition}
+% scope-claim-end: paper-geometric-energy
 
+% scope-claim-begin: paper-geometric-energy-proof
 \begin{proof}
 We follow Chen--Deng--Zhang~\cite[\S3]{CDZ2026v2}, whose arguments hold for any closed connected Riemannian manifold whose based loop space satisfies Lemma~\ref{lem:bands}(d) and Proposition~\ref{prop:uniform-filling}:
 \begin{enumerate}
  \item \emph{Local pieces via a strongly convex good cover.} Cover the compact manifold $(M,g)$ by finitely many strongly convex open geodesic balls $\{U_1,\ldots,U_N\}$ (meaning every nonempty intersection $V=U_{i_1}\cap\cdots\cap U_{i_k}$ is geodesically convex and hence contractible). For each nonempty intersection $V$, fix a point $x_V\in V$ and a smooth path $\alpha_V\colon [0,1]\to M$ from $q$ to $x_V$. For any $x\in V$, let $\sigma_{x_V,x}$ be the unique shortest geodesic in $V$ from $x_V$ to $x$. Appending $\alpha_V * \sigma_{x_V,x}$ at the start of a loop $\gamma\in \ev_0^{-1}(V)\subseteq\Lambda M$ and its reverse at the end produces a map $\ev_0^{-1}(V)\to \Omega_q M$, while conjugating a based loop at $q$ by $\alpha_V$ defines a map $\Omega_q M\to \ev_0^{-1}(V)$. Because $V$ is contractible and the added paths have uniformly bounded length and $H^1$-norm (smoothly depending on $x\in V$ in fixed time slots), these maps form a homotopy equivalence whose homotopies add at most a bounded length. Consequently, each nonempty intersection $\ev_0^{-1}(V)$ inherits from $\Omega_q M$ (Lemma~\ref{lem:bands}(d) and Proposition~\ref{prop:uniform-filling}) the \emph{exact same} asymptotic slope $\chi>0$, a uniform length-filling constant, a bounded-width spectral window, and the uniform Betti bound $\dim_{\Ftwo} H_j(\ev_0^{-1}(V);\Ftwo) = \dim_{\Ftwo} H_j(\Omega_q M;\Ftwo)\le 1$ for every $j\ge 0$.
- \item \emph{Filtered Mayer--Vietoris induction.} Whenever two open subsets $U',U''\subseteq M$ and their intersection $U'\cap U''$ satisfy uniform length filling, a spectral window of common slope $\chi>0$, and finite degreewise Betti bounds on $\ev_0^{-1}(U')$, $\ev_0^{-1}(U'')$, and $\ev_0^{-1}(U'\cap U'')$, the filtered Mayer--Vietoris lemma~\cite[Lemma~3.1]{CDZ2026v2} proves that $\ev_0^{-1}(U'\cup U'')$ satisfies the same three properties with the \emph{same} slope $\chi>0$ (using uniform filling on the intersection to close broken pieces, the lower spectral bound and upper surjectivity on the intersection to pick level-controlled preimages, and uniform filling on the two pieces to bound kernels; the additive filling and window constants widen by a bounded amount, and the Betti bound adds). Inducting finitely many times across the finite cover~\cite[Corollary~3.2 and Theorem~3.3]{CDZ2026v2} yields constants $D_\Lambda>0$, $C_\Lambda\ge 0$, and $B_\Lambda<\infty$ such that $\Lambda^{<a} M = \{\ell<a\}$ satisfies uniform filling with shift $D_\Lambda$, the $\chi$-spectral window with width $C_\Lambda$, and $\dim_{\Ftwo} H_j(\Lambda M;\Ftwo)\le B_\Lambda$ for all $j\ge 0$.
+ \item \emph{Filtered Mayer--Vietoris induction.} Whenever two open subsets $U',U''\subseteq M$ and their intersection $U'\cap U''$ satisfy uniform length filling, a spectral window of common slope $\chi>0$, and finite degreewise Betti bounds on $\ev_0^{-1}(U')$, $\ev_0^{-1}(U'')$, and $\ev_0^{-1}(U'\cap U'')$, the filtered Mayer--Vietoris lemma~\cite[Lemma~3.1]{CDZ2026v2} proves that $\ev_0^{-1}(U'\cup U'')$ satisfies the same three properties with the \emph{same} slope $\chi>0$ (using uniform filling on the intersection to close broken pieces, the lower spectral bound and upper surjectivity on the intersection to pick level-controlled preimages, and uniform filling on the two pieces to bound kernels; the additive filling and window constants widen by a bounded amount). The ordinary Mayer--Vietoris sequence gives $b_j(U'\cup U'')\le b_j(U')+b_j(U'')+b_{j-1}(U'\cap U'')$, where $b_j(V)=\dim_{\Ftwo}H_j(\ev_0^{-1}(V);\Ftwo)$ and $b_{-1}=0$. To apply the binary step, induct on the number of members in a subcover, allowing each member to be any finite intersection of the original balls. For the union of $k$ members, the intersection of the first $k-1$ members' union with the last member is a union of at most $k-1$ such intersections. Empty intersections contribute zero homology. The induction therefore applies to all three inputs of the binary step. Applying it to the original cover~\cite[Corollary~3.2 and Theorem~3.3]{CDZ2026v2} yields constants $D_\Lambda>0$, $C_\Lambda\ge 0$, and $B_\Lambda<\infty$ such that $\Lambda^{<a} M = \{\ell<a\}$ satisfies uniform filling with shift $D_\Lambda$, the $\chi$-spectral window with width $C_\Lambda$, and $\dim_{\Ftwo} H_j(\Lambda M;\Ftwo)\le B_\Lambda$ for all $j\ge 0$.
+% formal-claim-begin: constant-loop-projection
  \item \emph{Projection onto constant loops.} Let $i_M\colon M\hookrightarrow \Lambda M$ be the constant-loop section. Since $\ev_0\circ i_M = \id_M$, the chain map $\Pi = \id - (i_M)_*\circ(\ev_0)_* = \id + (i_M)_*\circ(\ev_0)_*$ (over $\Ftwo$) satisfies $\Pi^2=\Pi$, vanishes on $C_*(i_M(M);\Ftwo)$, and lands in $\ker(\ev_0)_*$. Because constant loops have length $0<a$ for every $a>0$, $\Pi$ restricts to a chain projection on $C_*(\Lambda^{<a} M;\Ftwo)$ for every $a>0$, splitting the relative chain complex $C_*(\Lambda^{<a} M, M;\Ftwo)$ naturally as a direct summand of $C_*(\Lambda^{<a} M;\Ftwo)$ (and likewise for $a=\infty$). Projecting representatives and fillings via $\Pi$ immediately transfers uniform length filling with constant $D_\Lambda$, the spectral window $(\chi, C_\Lambda)$, and the uniform Betti bound $\dim_{\Ftwo} H_j(\Lambda M,M;\Ftwo)\le B_\Lambda$ to the relative groups $H_j(\Lambda^{<a} M, M;\Ftwo)\to H_j(\Lambda M, M;\Ftwo)$.
+% formal-claim-end: constant-loop-projection
  \item \emph{From length sublevels to root-energy sublevels.} Because $\ell(\gamma)\le F(\gamma)$ for all $\gamma\in\Lambda M$, we have $X_a(M)\subseteq \Lambda^{<a} M$ for every $a>0$. Conversely, fix any $\delta\in(0,1)$ and let $\Phi_s$ ($s\in[0,1]$) be the free-loop regularized clock reparametrization~\cite[Lemma~2.13]{CDZ2026v2}, which fixes $\gamma(0)$ (and hence fixes constant loops pointwise) and sends $\gamma$ with speed $v(t)=\lvert\dot\gamma(t)\rvert_g$ and length $L=\ell(\gamma)$ to a curve $\Phi_s(\gamma)$ at speed density $(1-s)+s(v+\delta)/(L+\delta)$. For $\tilde\gamma=\Phi_1(\gamma)$, $\lvert\dot{\tilde\gamma}\rvert_g\le L+\delta$, so $F(\tilde\gamma)\le \sqrt{L(L+\delta)}\le L+\delta$. Moreover, $\Phi_s$ is energy-nonincreasing: by change of variables, $E(\Phi_s(\gamma))=\int_0^1 \frac{v(t)^2}{(1-s)+s(v(t)+\delta)/(L+\delta)}\,dt$ is convex in $s$, while at $s=1$,
  \[
   E(\gamma) - E(\Phi_1(\gamma))
@@ -569,10 +680,12 @@ We follow Chen--Deng--Zhang~\cite[\S3]{CDZ2026v2}, whose arguments hold for any 
  since $\int_0^1(v-L)\,dt=0$ and $x\mapsto x^2/(x+\delta)$ is increasing on $[0,\infty)$. Hence $E(\Phi_s(\gamma))\le \max(E(\gamma), E(\Phi_1(\gamma))) = E(\gamma)$ for all $s\in[0,1]$. In particular, $\Phi_1$ maps $\Lambda^{<a} M$ into $X_{a+\delta}(M)\subset X_{a+1}(M)$, while the prism $\Phi_{[0,1]}$ maps any chain supported in $X_a(M)$ into $X_a(M)$ itself. Thus any cycle in $X_a(M)\subseteq \Lambda^{<a} M$ that is null-homologous in $\Lambda M$ admits a length-bounded filling in $\Lambda^{<a+D_\Lambda} M$, which $\Phi_1$ together with the $\Phi_{[0,1]}$-prism on the boundary turns into a filling in $X_{a+D_\Lambda+1}(M)$. Likewise, pushing relative classes between $X_a(M)$ and $\Lambda^{<a+1} M$ shows that~(H1) holds with $D=D_\Lambda+1$ and~(H2) holds with $C_{\mathrm{sp}}=C_\Lambda+1$.\qedhere
 \end{enumerate}
 \end{proof}
+% scope-claim-end: paper-geometric-energy-proof
 
 \subsection{Model equivariant Borel decompositions and pullback}\label{subsec:equivariant}
 We now record the standard-model equivariant calculations from Chen--Deng--Zhang~\cite[Proposition~4.1 and Theorem~5.1]{CDZ2026v2} in a unified proposition. Recall the Borel modules $B(Y)=\bigoplus_{j\ge 0} H_R^j(\Lambda Y,Y;\Ftwo)$ and $L(Y)=\bigoplus_{j\ge 0} H_G^j(\Lambda Y,Y;\Ftwo)$ from Section~\ref{subsec:criterion}, and set $T_U(Y)=\{z\in L(Y):\exists k\ge 1,\ U^k z=0\}$ for the $U$-torsion submodule of $L(Y)$.
 
+% formal-claim-begin: chebyshev-polynomial
 For the projective models $P=\CP^m$ ($d_\eta=2$, $m\ge 1$, noting $\CP^1\cong S^2$) and $P=\HP^m$ ($d_\eta=4$, $m\ge 2$), define recursively in $\Ftwo[a,z]$ the Fibonacci-type polynomials
 \[
  Q_0(a,z)=1,\qquad Q_1(a,z)=a,\qquad Q_j(a,z)=a Q_{j-1}(a,z)+z Q_{j-2}(a,z)\quad (j\ge 2),
@@ -583,10 +696,14 @@ together with the homogeneous polynomials $P_m(w,h)=\sum_{i=0}^m \binom{m+1}{i} 
  \mathcal{S}_m = \Ftwo[w,z]/\bigl(Q_m(w^{d_\eta},z),\, Q_{m+1}(w^{d_\eta},z)\bigr).
 \]
 Over $\Ftwo$, substituting $z=h(h+w^{d_\eta})$ gives $Q_j(w^{d_\eta},h(h+w^{d_\eta})) = \sum_{i=0}^j h^i (h+w^{d_\eta})^{j-i} = P_j(w,h)$ (see~\cite[\S5.1]{CDZ2026v2}), embedding $\mathcal{S}_m$ into $\mathcal{R}_m$ as a subring with $\mathcal{R}_m = \mathcal{S}_m \oplus h\mathcal{S}_m$ as a free rank-$2$ $\mathcal{S}_m$-module. For the Cayley plane $P=\OP^2$ ($d_\eta=8$), define instead
+% formal-claim-end: chebyshev-polynomial
+% formal-claim-begin: cayley-monic-quotient
 \[
  \mathcal{S} = \Ftwo[w]/(w^{24}),\qquad \mathcal{R} = \mathcal{S}[h]/\bigl(h^2 + w^8 h + w^{16}\bigr) = \mathcal{S}\oplus h\mathcal{S}.
 \]
+% formal-claim-end: cayley-monic-quotient
 
+% scope-claim-begin: paper-model-borel
 \begin{proposition}[Standard-model equivariant Borel topology; {\cite[Proposition~4.1 and Theorem~5.1]{CDZ2026v2}}]\label{prop:cdz-model-borel}
 Let $P$ be one of the standard models of Table~\ref{tab:invariants}, let $\eta_P\in H^{d_\eta}(P;\Ftwo)$ be the nonzero generator, and let $h_P=\ev_0^*\eta_P$ act on $B(P)$. Then:
 \begin{enumerate}
@@ -599,17 +716,23 @@ Let $P$ be one of the standard models of Table~\ref{tab:invariants}, let $\eta_P
  we have $B(P)=W_P\oplus h_P W_P\oplus W_{0,P}$ and $w^{N_w}B(P)=0$; furthermore, $\res_P(L(P))=W_P\oplus W_{0,P}$, $\res_P(T_U(P))=W_P$, and $U^{N_U} T_U(P)=0$, with $N_w, N_U$ as in Table~\ref{tab:invariants}. In particular, every homogeneous element of $W_P$ lifts to a homogeneous element of $L(P)$ annihilated by $U^{N_U}$, every homogeneous element of $W_{0,P}$ lifts to $L(P)$, and the odd-indexed classes $\Xi_{2j+1}\in W_P^{\lambda_{2j+1}}$ ($j\ge 0$) satisfy $\lambda_{2j+3}-\lambda_{2j+1}=2\nu$.
 \end{enumerate}
 \end{proposition}
+% scope-claim-end: paper-model-borel
 
+% scope-claim-begin: paper-global-equivariant-torsion
 \begin{remark}
 Note that for $P=S^2\cong \CP^1$, Table~\ref{tab:invariants} lists the uniform projective exponent $N_w=4=2n$ and $N_U=2=n$ from~\cite[Theorem~5.1]{CDZ2026v2} (since $P_1(w,h)=w^2$ over $\Ftwo$, $w^2=0$ in $\mathcal{R}_1=\Ftwo[w,h]/(h^2,w^2)$ already implies $w^4=0$). We also stress that the $U$-torsion annihilation $U^{N_U} T_U(P)=0$ in Proposition~\ref{prop:cdz-model-borel}(b) is a \emph{global} relative cohomology property on $(\Lambda P,P)$ computed in~\cite{CDZ2026v2} from the symmetric metric's Morse--Bott theory; local critical-group computations at isolated geodesics do not by themselves supply it.
 \end{remark}
+% scope-claim-end: paper-global-equivariant-torsion
 
 We now transport Proposition~\ref{prop:cdz-model-borel} along $f$ to verify (H3)--(H5) on $M$.
 
+% scope-claim-begin: paper-geometric-equivariance
 \begin{proposition}[Verification of (H3)--(H5) on $M$]\label{prop:equiv-hypotheses}
 Let $f\colon (M,q)\to (P,p)$ be the smooth pointed homotopy equivalence from Lemma~\ref{lem:smooth-he}, and set $\eta_M = f^*\eta_P\in H^{d_\eta}(M;\Ftwo)$ and $h_M = \ev_0^*\eta_M\in H_R^{d_\eta}(\Lambda M;\Ftwo)$. Then hypotheses~\textup{(H3)},~\textup{(H4)}, and~\textup{(H5)} of Theorem~\ref{thm:cdz-criterion} hold on $M$ with parameters $d_\eta, N_w, N_U$, and $\Delta_{\mathrm{odd}}=2\nu$ from Table~\ref{tab:invariants}.
 \end{proposition}
+% scope-claim-end: paper-geometric-equivariance
 
+% scope-claim-begin: paper-geometric-equivariance-proof
 \begin{proof}
 Use the same contractible free $G$-CW complex $EG$ restricted to $R\subset G$ so that $ER=EG$. By Lemma~\ref{lem:smooth-he}(c), $f_\Lambda\colon (\Lambda M,M)\to (\Lambda P,P)$ is an $O(2)$-equivariant homotopy equivalence of pairs. Applying the Borel construction $E\Gamma\times_\Gamma (-)$ for $\Gamma\in\{G,R\}$ induces homotopy equivalences of pairs $(E\Gamma\times_\Gamma \Lambda M, E\Gamma\times_\Gamma M)\simeq (E\Gamma\times_\Gamma \Lambda P, E\Gamma\times_\Gamma P)$ over $\id_{B\Gamma}$, and hence degreewise $\Ftwo$-linear isomorphisms
 \[
@@ -626,6 +749,7 @@ Because the Borel maps cover $\id_{B\Gamma}$, $f_R^*$ is $\Ftwo[w]$-linear and $
 \]
 Notice that $B(M)$ and $L(M)$ are graded direct sums of cohomology groups, so each homogeneous component and every specified lift transfers degree by degree without completing infinite products or pulling back length filtrations.
 
+% formal-claim-begin: equivariant-algebraic-transport
 Define $W_M = f_R^*(W_P)$ and $W_{0,M} = f_R^*(W_{0,P})$, where $W_P, W_{0,P}$ are given by Proposition~\ref{prop:cdz-model-borel}. Then $W_M$ and $W_{0,M}$ are graded $\Ftwo[w]$-submodules of $B(M)$. Since $f_R^*$ is a graded isomorphism intertwining $h_P$ with $h_M$ and $w$-multiplication, we have
 \[
  B(M) = f_R^*(B(P)) = f_R^*(W_P)\oplus f_R^*(h_P W_P)\oplus f_R^*(W_{0,P}) = W_M \oplus h_M W_M \oplus W_{0,M},
@@ -635,13 +759,19 @@ and $w^{N_w} B(M) = f_R^*(w^{N_w} B(P)) = 0$, proving~(H3).
 For~(H4), take any homogeneous element $y'\in W_M^j$; then $y'=f_R^*(x')$ for a unique homogeneous $x'\in W_P^j$. By Proposition~\ref{prop:cdz-model-borel}, $x'=\res_P(z')$ for some homogeneous $z'\in L^j(P)$ with $U^{N_U}z'=0$. Setting $z=f_G^*(z')\in L^j(M)$ gives $\res_M(z)=f_R^*(\res_P(z'))=y'$ and $U^{N_U}z = f_G^*(U^{N_U}z')=0$. Likewise, any homogeneous $y_0\in W_{0,M}^j$ is $f_R^*(x_0)$ with $x_0=\res_P(z_0)$ for some homogeneous $z_0\in L^j(P)$, whence $y_0 = \res_M(f_G^*(z_0))$.
 
 For~(H5), set $\zeta_k = f_R^*(\Xi_{2k+1})\in W_M^{\lambda_{2k+1}}$ for $k\ge 0$. Because $f_R^*$ preserves nonzero classes and degrees, each $\zeta_k\ne 0$ and $\deg \zeta_{k+1}-\deg \zeta_k = \lambda_{2k+3}-\lambda_{2k+1} = 2\nu = \Delta_{\mathrm{odd}}$. Thus~(H3)--(H5) hold on $M$.
+% formal-claim-end: equivariant-algebraic-transport
 \end{proof}
+% scope-claim-end: paper-geometric-equivariance-proof
 
+% scope-claim-begin: paper-main-proof
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
+% formal-claim-begin: infinitude-sequence-equivalence
 Let $M$ be a closed smooth manifold homotopy equivalent to one of the standard models $P$, and let $g$ be an arbitrary smooth Riemannian metric on $M$. By Proposition~\ref{prop:energy-hypotheses}, $(M,g)$ satisfies hypotheses~(H1) and~(H2) of Theorem~\ref{thm:cdz-criterion}. By Proposition~\ref{prop:equiv-hypotheses}, $M$ also satisfies hypotheses~(H3),~(H4), and~(H5) of Theorem~\ref{thm:cdz-criterion}. Applying Theorem~\ref{thm:cdz-criterion} to $(M,g)$ rules out having only finitely many geometrically distinct nonconstant prime closed $g$-geodesics, so $(M,g)$ carries a sequence of nonconstant prime closed $g$-geodesics with pairwise distinct geometric images in $M$.
+% formal-claim-end: infinitude-sequence-equivalence
 \end{proof}
+% scope-claim-end: paper-main-proof
 
-\section{Related Literature and Machine-Checked Formalization}\label{sec:context}
+\section{Related Literature and Lean Verification}\label{sec:context}
 
 \subsection{Literature and scope boundaries}\label{sec:literature}
 The closed geodesic infinitude problem for manifolds with monogenic rational cohomology has attracted a large body of partial results under generic-metric, dynamical, spectral, or curvature hypotheses. To position Theorem~\ref{thm:main} accurately, we audited prior and concurrent papers across arXiv, journal records, and reference lists as of 3~December 2026; within the scope of that search, no previously verified proof covers all quantifiers of Theorem~\ref{thm:main} (arbitrary smooth manifolds homotopy equivalent to $S^n$, $\CP^m$, $\HP^m$, or $\OP^2$, under every smooth Riemannian metric without nondegeneracy). Table~\ref{tab:literature} summarizes the exact scope and boundary of the most closely related works.
@@ -656,22 +786,25 @@ The closed geodesic infinitude problem for manifolds with monogenic rational coh
 Source & Relation to Theorem~\ref{thm:main} \\
 \midrule
 Gromoll--Meyer (1969) \cite[Theorem~4]{GromollMeyer1969}; Vigu\'e-Poirrier--Sullivan (1976) \cite{ViguePoirrierSullivan1976} &
-Establishes infinitely many geometrically distinct closed geodesics for every Riemannian metric when $b_i(\Lambda M;\Bbbk)$ is unbounded for some field $\Bbbk$, and settles all simply connected manifolds whose rational cohomology needs $\ge 2$ generators; does not cover homotopy CROSSes, whose loop-space Betti numbers are bounded over $\Q$ (and over $\Ftwo$). \\
+For unbounded rational Betti numbers $b_i(\Lambda M;\Q)$, Gromoll--Meyer gives infinitely many geometrically distinct closed geodesics for every Riemannian metric. Vigu\'e-Poirrier--Sullivan verifies the unboundedness condition for simply connected manifolds whose rational cohomology requires at least two algebra generators. The homotopy CROSSes considered here have bounded free-loop Betti numbers over $\Q$ and $\Ftwo$. \\
 \addlinespace
 Franks (1992) \cite{Franks1992}; Bangert (1993) \cite{Bangert1993} &
 Settles every smooth Riemannian metric on $S^2$ (hence $\dim M=2$); does not extend to dimensions $\ge 3$. \\
 \addlinespace
-Hingston (1984) \cite{Hingston1984}; Rademacher (1989, 1994) \cite{Rademacher1989,Rademacher1994}; Rademacher--Taimanov (2022) \cite{RademacherTaimanov2022MZ} &
-Proves infinitude on manifolds rationally equivalent to CROSSes for bumpy or $C^4$-generic (respectively $C^2$-generic) Riemannian/Finsler metrics; does not cover arbitrary degenerate smooth Riemannian metrics. \\
+Hingston (1984) \cite{Hingston1984}; Rademacher (1989, 1994) \cite{Rademacher1989,Rademacher1994} &
+Hingston treats the hyperbolic case for rational CROSS types. Rademacher establishes infinitude for generic Riemannian metrics on compact simply connected manifolds, first in the $C^4$ topology and then in the $C^r$ topology for $r\ge 2$. \\
+\addlinespace
+Rademacher--Taimanov (2022) \cite{RademacherTaimanov2022MZ} &
+In the generic nonreversible Finsler setting with nontrivial fundamental group, their results yield at least two geometrically distinct closed geodesics. \\
 \addlinespace
 Shelukhin--Zhang (2026) \cite[Corollary~3, Theorem~B]{ShelukhinZhang2026v2} &
-Corollary~3 covers homotopy spheres under $C^4$-generic metrics; Theorem~B treats arbitrary metrics only when $\pi_1(M)$ has infinitely many conjugacy classes, whereas the manifolds of Theorem~\ref{thm:main} are simply connected. \\
+Corollary~3 covers homotopy spheres under $C^4$-generic metrics. Theorem~B covers arbitrary metrics under the hypothesis that $\pi_1(M)$ has infinitely many conjugacy classes. Theorem~\ref{thm:main} concerns simply connected manifolds. \\
 \addlinespace
 Hingston--Rademacher (2013) \cite{HingstonRademacher2013}; Cieliebak--Oancea--Shelukhin (2026) \cite{CieliebakOanceaShelukhin2026} &
-Establishes spectral resonance and density constraints on critical levels (for spheres and for CROSSes satisfying string point invertibility, respectively); spectral resonance alone is compatible with finitely many prime closed geodesics and does not replace uniform filling or Theorem~\ref{thm:cdz-criterion}. \\
+Establishes spectral resonance and constrains critical-level density for spheres and for CROSSes satisfying string point invertibility, respectively. Spectral resonance alone is compatible with finitely many prime closed geodesics. Uniform filling enters separately as a hypothesis of Theorem~\ref{thm:cdz-criterion}. \\
 \addlinespace
 Nifa (2026) \cite{NifaCVGMT} &
-Studies Besse manifolds of complex projective type under the a priori hypothesis that all geodesics are closed; does not prove existence of infinitely many closed geodesics for arbitrary metrics. \\
+Studies prime periods on Besse manifolds of complex projective type, assuming that all geodesics are closed. \\
 \addlinespace
 Charles (2019) \cite[Theorem~6.14, p.~30]{Charles2019} &
 Claims infinitude for every closed Riemannian manifold, but immediately prior to eq.~(45) on p.~30 sets the rank of adjacent cellular boundary matrices equal to $\min(m_k,n_k)$ from Smith normal form; Smith normal form gives only an upper bound (two nonzero-rank chain groups can have zero boundary), and full rank is not proved for that complex. \\
@@ -682,64 +815,28 @@ Settles standard spheres $S^n$ ($n\ge 2$) and standard smooth CROSSes ($S^n,\CP^
 \end{tabular}
 \end{table}
 
-\subsection{Kernel-only core and reference-gated Lean~4 formalization}\label{sec:lean}
-The formalization accompanying this paper is hosted in the repository
-\begin{center}
-\url{https://github.com/crabsatellite/closed-geodesics-homotopy-crosses}
-\end{center}
-targeting Lean~\texttt{v4.34.1} and Mathlib commit \texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}. To state verification scope with complete honesty, we distinguish three evidence tiers:
-\begin{enumerate}
- \item \emph{Kernel-only Lean~4 proofs.} A Lean theorem is \emph{kernel-checked} when every step from Lean's three standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) is verified under \texttt{-{-}trust=0} and replayed with \texttt{leanchecker -{-}fresh}. Five modules in the repository use zero extra axioms, packaging 21 audited kernel-only endpoints: \texttt{Homotopy\-Cross\-Carriers.lean} (defining smooth Riemannian metrics via Mathlib's \texttt{ContMDiff\-Riemannian\-Metric}, prime closed geodesics, geometric images and \texttt{has\-Infinitely\-Many\-Prime\-Closed\-Geodesic\-Images\_\allowbreak iff\_\allowbreak seq}, the four \texttt{Cross\-Model} families with \texttt{Cross\-Model.\allowbreak oddClass\-Deg\_\allowbreak step} and \texttt{Cross\-Model.\allowbreak ghPower\-Deg\_\allowbreak eq}, filtered $\Ftwo$ loop complexes, cut-square packages, relative Borel packages, and \texttt{CdzTheorem61\-Hypotheses}), \texttt{Homotopy\-Cross\-Critical\-Bands.lean} (proving the scalar Fekete common limit and two-sided bands \texttt{critical\-Level\-And\-Threshold\-Bands}, \texttt{critLevel\_\allowbreak sub\_\allowbreak threshold\_\allowbreak le\_\allowbreak c1}, \texttt{slope\_\allowbreak pos\_\allowbreak of\_\allowbreak polygonal\_\allowbreak bound}, and \texttt{based\-Spectral\-Window}), \texttt{Homotopy\-Cross\-Degree\-Compensation.lean} (proving mod-$2$ GH naturality from integral lifting \texttt{ghProduct\_\allowbreak pullback\_\allowbreak mod2\_\allowbreak of\_\allowbreak integral\_\allowbreak lift}, the diagonal primitivity checks \texttt{sphere\_\allowbreak diagonal\_\allowbreak odd\_\allowbreak coeff\_\allowbreak mod2}, \texttt{projective\_\allowbreak twice\_\allowbreak e\_\allowbreak lt\_\allowbreak nu}, \texttt{no\_\allowbreak positive\_\allowbreak split\_\allowbreak of\_\allowbreak nu}, degree-$0$ unit recovery \texttt{rightCut\_\allowbreak unit\_\allowbreak recovery}, and degree-independent length filling \texttt{uniform\-Filling\_\allowbreak of\_\allowbreak fixed\-Degree\-Bounds}), \texttt{Homotopy\-Cross\-FreeLoop\-And\-Equivariant.lean} (proving Mayer--Vietoris induction \texttt{filtered\-Mayer\-Vietoris\_\allowbreak step} and \texttt{filtered\-Mayer\-Vietoris\_\allowbreak finCover}, constant-loop projection \texttt{constant\-Loop\-Projection\_\allowbreak splitting}, length-to-root-energy transfer \texttt{length\_\allowbreak to\_\allowbreak rootEnergy\_\allowbreak conditions\_\allowbreak one\_\allowbreak two}, the projective/Cayley polynomial splittings \texttt{monic\-Quadratic\_\allowbreak splitting} and \texttt{chebyshevQ\_\allowbreak eq\_\allowbreak sum\_\allowbreak mod2}, and equivariant Borel transport \texttt{equivariant\-Borel\_\allowbreak pullback\_\allowbreak conditions\_\allowbreak three\_\allowbreak four\_\allowbreak five}), and \texttt{Homotopy\-Cross\-Gate\-Statements.lean} (which defines the pure \texttt{Prop} statements of the six external gates with zero axioms and proves \texttt{connected\-Space\_\allowbreak sphere\-Space}).
- \item \emph{Reference-gated headline endpoints.} \texttt{HomotopyCrossReferenceGate.lean} isolates six explicitly audited external theorems as Lean axioms—Clivio's integral GH naturality~\cite{Clivio2025v1}, the standard-model homology/Borel computations~\cite{James1955,EilenbergMoore1966,CDZ2026v2}, CDZ's target-manifold cut-square operators and polygonal lower bound~\cite[Proposition~2.8, Lemmas~2.13--2.15]{CDZ2026v2}, Block--Manin--Weinberger's fixed-degree filling~\cite[Theorem~4.1(ii)]{BMW2026GAFA} (peer-reviewed and published in \emph{GAFA}), CDZ's good-cover local-equivalence bridge~\cite[Theorem~3.3]{CDZ2026v2}, and CDZ's finite-prime criterion~\cite[Theorem~6.1]{CDZ2026v2}—and assembles them \emph{exclusively} through our kernel-checked theorems to derive \texttt{cdzHypotheses\_of\_targetManifold\_refGated} and all seven geometric endpoints (unified CROSS, homotopy spheres, standard spheres, $\CP^m$, $\HP^m$, $\OP^2$, and mod-$2$ homology spheres). Crucially, none of the six external gates assumes target-metric uniform filling, target-metric unit recovery, the gap $c_r-t_r\le c_1$, target Mayer--Vietoris induction, equivariant pullback of $(W,W_0,w^{N_w},U^{N_U},\Xi_{2j+1})$, or infinitude directly from homotopy equivalence.
- \item \emph{Paper-level proof vs.\ unformalized geometric producers.} Full kernel-only closure in Lean~4 without reference gates remains future work and would additionally require formalizing strong-$H^1$ singular loop homology, tubular-neighborhood Thom cutting and polygonal approximation on $(M,g)$, Eilenberg--Moore and local-coefficient Serre spectral sequences, Block--Manin--Weinberger skeleton shortening, Morse--Bott Borel cohomology of symmetric CROSSes, and the finite-prime Morse--Conley--Gysin contradiction of CDZ Theorem~6.1. Moreover, five of the six external reference gates depend in whole or in part on unrefereed 2025--2026 preprints~\cite{Clivio2025v1,CDZ2026v2}, whereas~\cite{James1955,EilenbergMoore1966,GromollMeyer1969,BMW2026GAFA} are formally published peer-reviewed articles.
-\end{enumerate}
-Table~\ref{tab:lean-map} indexes the Lean~4 modules and primary declarations corresponding to the paper's statements.
+\subsection{Lean~4 verification scope}\label{sec:lean}
+The proof of Theorem~\ref{thm:main} is the manuscript argument above. It uses the finite-prime criterion and the cut constructions of Chen--Deng--Zhang~\cite{CDZ2026v2}, the based coproduct naturality theorem of Clivio~\cite{Clivio2025v1}, and the fixed-degree filling theorem of Block--Manin--Weinberger~\cite{BMW2026GAFA}. The first two sources are cited in their preprint versions.
 
-\begin{table}[ht]
-\centering
-\caption{Correspondence between paper statements and Lean~4 declarations in \texttt{crabsatellite/closed-geodesics-homotopy-crosses}.}
-\label{tab:lean-map}
-\small
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}p{0.43\textwidth} @{}}
-\toprule
-Paper statement & Lean module & Key declarations \\
-\midrule
-Definitions, Table~\ref{tab:invariants}, Theorem~\ref{thm:cdz-criterion} data &
-\texttt{HomotopyCross\-Carriers.lean} &
-\texttt{HasInfinitelyMany\-PrimeClosed\-GeodesicImages}, \texttt{hasInfinitelyMany\-PrimeClosed\-GeodesicImages\_\allowbreak iff\_\allowbreak seq}, \texttt{CrossModel.\allowbreak oddClassDeg\_\allowbreak step}, \texttt{CrossModel.\allowbreak ghPowerDeg\_\allowbreak eq}, \texttt{FilteredF2LoopComplex}, \texttt{CdzTheorem61Hypotheses} \\
-\addlinespace
-Lemma~\ref{lem:bands} (Fekete bands, positive slope, spectral window) &
-\texttt{HomotopyCross\-CriticalBands.lean} &
-\texttt{criticalLevelAndThresholdBands}, \texttt{critLevel\_\allowbreak sub\_\allowbreak threshold\_\allowbreak le\_\allowbreak c1}, \texttt{slope\_\allowbreak pos\_\allowbreak of\_\allowbreak polygonal\_\allowbreak bound}, \texttt{basedSpectralWindow} \\
-\addlinespace
-Propositions~\ref{prop:gh-naturality}, \ref{prop:based-algebra}(b), Lemma~\ref{lem:unit}, Proposition~\ref{prop:uniform-filling} &
-\texttt{HomotopyCross\-Degree\-Compensation.lean} &
-\texttt{ghProduct\_\allowbreak pullback\_\allowbreak mod2\_\allowbreak of\_\allowbreak integral\_\allowbreak lift}, \texttt{sphere\_\allowbreak diagonal\_\allowbreak odd\_\allowbreak coeff\_\allowbreak mod2}, \texttt{projective\_\allowbreak twice\_\allowbreak e\_\allowbreak lt\_\allowbreak nu}, \texttt{no\_\allowbreak positive\_\allowbreak split\_\allowbreak of\_\allowbreak nu}, \texttt{rightCut\_\allowbreak unit\_\allowbreak recovery}, \texttt{uniformFilling\_\allowbreak of\_\allowbreak fixedDegreeBounds} \\
-\addlinespace
-Proposition~\ref{prop:energy-hypotheses}, projective rings, Proposition~\ref{prop:equiv-hypotheses} &
-\texttt{HomotopyCross\-FreeLoopAnd\-Equivariant.lean} &
-\texttt{filteredMayerVietoris\_\allowbreak step}, \texttt{filteredMayerVietoris\_\allowbreak finCover}, \texttt{constantLoopProjection\_\allowbreak splitting}, \texttt{length\_\allowbreak to\_\allowbreak rootEnergy\_\allowbreak conditions\_\allowbreak one\_\allowbreak two}, \texttt{monicQuadratic\_\allowbreak splitting}, \texttt{chebyshevQ\_\allowbreak eq\_\allowbreak sum\_\allowbreak mod2}, \texttt{equivariantBorel\_\allowbreak pullback\_\allowbreak conditions\_\allowbreak three\_\allowbreak four\_\allowbreak five} \\
-\addlinespace
-Zero-axiom external gate specifications \& sphere connectedness &
-\texttt{HomotopyCross\-GateStatements.lean} &
-\texttt{connectedSpace\_\allowbreak sphereSpace}, \texttt{ClivioCor45Gh\-NaturalityStatement}, \texttt{CdzModelCohomology\-AndBorelStatement}, \texttt{CdzProp28Target\-CutStatement}, \texttt{BmwThm41Fixed\-DegreeFillingStatement}, \texttt{CdzThm33GoodCover\-BridgeStatement}, \texttt{CdzThm61FinitePrime\-CriterionStatement} \\
-\addlinespace
-Reference-gated Theorem~\ref{thm:main} \& Theorem~\ref{thm:mod2} &
-\texttt{HomotopyCross\-ReferenceGate.lean} &
-\texttt{cdzHypotheses\_\allowbreak of\_\allowbreak targetManifold\_\allowbreak refGated}, \texttt{infinitelyManyPrime\-ClosedGeodesics\_\allowbreak homotopyCROSS\_\allowbreak refGated}, \texttt{...\_\allowbreak homotopySphere\_\allowbreak refGated}, \texttt{...\_\allowbreak standardSphere\_\allowbreak refGated}, \texttt{...\_\allowbreak homotopyComplexProj\_\allowbreak refGated}, \texttt{...\_\allowbreak homotopyQuaternionicProj\_\allowbreak refGated}, \texttt{...\_\allowbreak homotopyCayleyPlane\_\allowbreak refGated}, \texttt{...\_\allowbreak mod2HomologySphere\_\allowbreak refGated} \\
-\bottomrule
-\end{tabular}
-\end{table}
+The accompanying Lean~4 code is available at
+\begin{center}
+\url{https://github.com/crabsatellite/closed-geodesics-homotopy-crosses}.
+\end{center}
+It checks several components with Lean's standard foundational axioms. These include the scalar Fekete estimates for sequences satisfying the stated critical-level and threshold inequalities, model degree identities, and algebraic unit recovery and filling implications given abstract chain and cut data. Further declarations check an abstract reduction-of-coefficients identity and algebraic transport under specified equivalences. The code supplies no geometric realization of these chain and equivariant data for the manifold in Theorem~\ref{thm:main}.
+
+The repository also retains an experimental assembly with six additional axioms. Its fixed-degree filling axiom is stated for arbitrary abstract filtered complexes, beyond the geometric hypotheses of the cited theorem. Its finite-prime axiom uses an abstract criteria package without identifying it with the actual filtered loop-space homology and Borel cohomology of the metric. Consequently the assembly and its kernel replay provide no reference-gated verification of Theorem~\ref{thm:main} or Appendix~\ref{app:mod2}. The repository's formalization boundary report specifies the checked declarations and their hypotheses.
 
 \appendix
 
 \section{Simply Connected Mod-Two Homology Spheres via Degree-One Pinch Maps}\label{app:mod2}
 
-Section~7 of Chen--Deng--Zhang~\cite{CDZ2026v2} asks in its second open question to what extent Theorem~\ref{thm:cdz-criterion} applies to manifolds sharing only the rational or mod-$2$ cohomology ring of a CROSS. In this appendix we give a self-contained proof for the subclass of simply connected closed smooth mod-$2$ homology spheres, using a degree-$1$ pinch map without a homotopy inverse, and we document carefully how this subclass stands relative to prior positive-characteristic loop-space theorems.
+Section~7 of Chen--Deng--Zhang~\cite{CDZ2026v2} asks in its second open question to what extent Theorem~\ref{thm:cdz-criterion} applies to manifolds sharing only the rational or mod-$2$ cohomology ring of a CROSS. In this appendix we apply the same criterion to simply connected closed smooth mod-$2$ homology spheres, using a degree-$1$ pinch map, and we document carefully how this subclass stands relative to prior positive-characteristic loop-space theorems.
 
+% scope-claim-begin: paper-mod-two-spheres
 \begin{theorem}[Simply connected mod-$2$ homology spheres]\label{thm:mod2}
 Let $n\ge 2$ be an integer, and let $M$ be a closed simply connected smooth $n$-manifold satisfying $H_*(M;\Ftwo)\cong H_*(S^n;\Ftwo)$ as graded $\Ftwo$-vector spaces (in particular, odd-order torsion in intermediate integral homology is allowed). Then for every smooth Riemannian metric $g$ on $M$, $(M,g)$ carries infinitely many nonconstant prime closed $g$-geodesics with pairwise distinct geometric images in $M$.
 \end{theorem}
+% scope-claim-end: paper-mod-two-spheres
 
 \subsection{Precedent coverage, sphere-bundle examples, and Saneblidze's theorem}\label{subsec:mod2-precedents}
 Because $M$ is a closed smooth simply connected $n$-manifold, it has finite CW-type and is orientable, so $H_*(M;\Z)$ is finitely generated. By the universal coefficient theorem over $\Ftwo$, $H_*(M;\Ftwo)\cong H_*(S^n;\Ftwo)$ holds if and only if $H_0(M;\Z)\cong\Z$, $H_n(M;\Z)\cong\Z$, and every intermediate homology group $H_j(M;\Z)$ ($0<j<n$) is finite of odd order.
@@ -760,7 +857,7 @@ This two-generator property brings Theorem~\ref{thm:mod2} within range of positi
 Source & Exact applicability to Theorem~\ref{thm:mod2} \\
 \midrule
 Gromoll--Meyer (1969) \cite[Theorem~4]{GromollMeyer1969} &
-Unbounded Betti numbers of the \emph{free} loop space $\Lambda M$ over any field $\Bbbk$ imply infinitely many geometrically distinct closed geodesics for every metric; unbounded Betti numbers of the based loop space $\Omega M$ alone do not suffice. \\
+For a closed simply connected manifold, unbounded Betti numbers of the \emph{free} loop space $\Lambda M$ yield infinitely many geometrically distinct closed geodesics for every metric. The original proof uses real coefficients. The version with coefficients in any field $\Bbbk$ is stated by Halperin--Vigu\'e-Poirrier~\cite[pp.~311--312]{HalperinViguePoirrier1991} and Jones--McCleary~\cite[Theorem~1.3]{JonesMcCleary2016}. \\
 \addlinespace
 Halperin--Vigu\'e-Poirrier (1991) \cite[Theorem~I and Corollary]{HalperinViguePoirrier1991} &
 If $M$ is $\Fp$-formal or satisfies the paper's bound relating characteristic $p$ and connectivity (in particular, if $p>\dim M$) at an odd torsion prime $p$, then two generators in $H^*(M;\Fp)$ imply unbounded $b_i(\Lambda M;\Fp)$. Does not cover small odd torsion primes $p\le \dim M$ without formality. \\
@@ -769,7 +866,7 @@ Jones--McCleary (2016) \cite[Theorem~1.2, Proposition~3.1]{JonesMcCleary2016} &
 Theorem~1.2 deduces infinitely many closed geodesics from two generators in $H^*(M;\Fp)$ provided $\sum_{i\le N}\dim H_i(\Omega M;\Fp)$ grows at most polynomially \emph{at the same prime $p$}. (Polynomial growth at $p=2$ from Section~\ref{subsec:pinch-em} does not transfer to an odd prime $p$.) Proposition~3.1 directly settles oriented sphere bundles such as the $S^3$-bundle $E^7\to S^4$ of Euler number $3$ (pulled back from the quaternionic Hopf bundle along a degree-$3$ map $S^4\to S^4$, which is simply connected with $H^4(E^7;\Z)\cong\Z/3$). \\
 \addlinespace
 Saneblidze (2011) \cite[Theorem~2]{Saneblidze2011}, \cite[Theorem~1, \S5 Prop.~7]{Saneblidze2011arXiv} &
-Over a field $\Fp$, states that for a simply connected space with finite-dimensional total cohomology and degreewise finite-dimensional $H^*(\Lambda M;\Fp)$, requiring at least two algebra generators in $\widetilde H^*(M;\Fp)$ implies unbounded $b_i(\Lambda M;\Fp)$. Together with Gromoll--Meyer, this stated positive-characteristic theorem already covers the entire odd-torsion subclass of Theorem~\ref{thm:mod2}. \\
+Over a field $\Fp$, states that for a simply connected space with finite-dimensional total cohomology and degreewise finite-dimensional $H^*(\Lambda M;\Fp)$, requiring at least two algebra generators in $\widetilde H^*(M;\Fp)$ implies unbounded $b_i(\Lambda M;\Fp)$. Applied with the any-field version of the Gromoll--Meyer criterion, this positive-characteristic statement covers the entire odd-torsion subclass of Theorem~\ref{thm:mod2}. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -780,6 +877,7 @@ Accordingly, Theorem~\ref{thm:mod2} does not claim a previously uncovered manifo
 \subsection{Degree-one pinch map, Eilenberg--Moore, and \texorpdfstring{$\Z_{(2)}$}{Z\_(2)}-torsion-freeness}\label{subsec:pinch-em}
 Let $M$ satisfy the hypotheses of Theorem~\ref{thm:mod2}, and fix a basepoint $q\in M$ and an orientation of $M$. Choose a smoothly embedded closed $n$-disk $D^n\subset M$ centered at $q$. Collapsing $M\setminus \operatorname{int}(D^n)$ to the south pole $-s\in S^n$ and identifying $D^n/\partial D^n$ orientation-preservingly with $S^n$ (sending $q$ to the north pole $s\in S^n$) yields a smooth pointed map $f\colon (M,q)\to (S^n,s)$ that is constant on an outer collar of $M\setminus\operatorname{int}(D^n)$ and an orientation-preserving local diffeomorphism near $q$ (explicitly, in geodesic polar coordinates on $D^n$, map radius monotonically and smoothly to polar angle on $S^n$, linearly near $0$ and constant $\pi$ near $\partial D^n$). Then $s$ is a regular value with unique preimage $f^{-1}(s)=\{q\}$, at which $f$ has local degree $+1$, so $\degmap f = +1$. Because $H_*(M;\Ftwo)\cong H_*(S^n;\Ftwo)$ and $f_*$ is an isomorphism in degrees $0$ and $n$, $f_*\colon H_*(M;\Ftwo)\xrightarrow{\cong} H_*(S^n;\Ftwo)$ is an isomorphism in all degrees, and $f^*\colon H^*(S^n;\Ftwo)\xrightarrow{\cong} H^*(M;\Ftwo)$ is an isomorphism of augmented graded $\Ftwo$-algebras.
 
+% scope-claim-begin: paper-pinch-loop
 \begin{lemma}[Based-loop $\Ftwo$-isomorphism and $\Z_{(2)}$-freeness]\label{lem:pinch-loop}
 Let $f\colon (M,q)\to (S^n,s)$ be the smooth pointed pinch map constructed above, and let $A=\Z_{(2)}\subset\Q$ be the localization of $\Z$ at the prime $2$. Then:
 \begin{enumerate}
@@ -788,7 +886,9 @@ Let $f\colon (M,q)\to (S^n,s)$ be the smooth pointed pinch map constructed above
  \item[\textup{(c)}] Consequently, $H_j(\Omega_q M;\Z)$ and $H_j(\Omega_q M\times \Omega_q M,\; (\Omega_q M\times\{c_q\})\cup(\{c_q\}\times\Omega_q M);\;\Z)$ have zero $2$-primary torsion in every degree $j\ge 0$, so mod-$2$ reduction is surjective on both homology groups, and Proposition~\ref{prop:gh-naturality} and Proposition~\ref{prop:based-algebra} hold for $M$ with $P=S^n$.
 \end{enumerate}
 \end{lemma}
+% scope-claim-end: paper-pinch-loop
 
+% scope-claim-begin: paper-pinch-loop-proof
 \begin{proof}
 Work first on the continuous loop spaces $\Omega^{C^0}$ and then transfer to strong $H^1$ via Lemma~\ref{lem:h1-c0-comparison} applied separately on $M$ and $S^n$ (note that the inclusion $\iota_X\colon \Omega_{x_0} X\hookrightarrow \Omega_{x_0}^{C^0} X$ commutes strictly with smooth postcomposition $f_*$ by the same strong-$H^1$ continuity estimate as in Lemma~\ref{lem:smooth-he}(a)).
 
@@ -810,12 +910,14 @@ is an isomorphism for every $j\ge 0$, while $H_j(\Omega^{C^0} X;A)=0$ for $0<j<n
 \]
 also has no $2$-primary torsion in any degree. Consequently, $\operatorname{Tor}_1^\Z(-,\Ftwo)=0$ on both input and output integral homology groups, so mod-$2$ reduction is surjective on both. By Clivio~\cite[Corollary~4.3]{Clivio2025v1} (which applies to any pointed map between closed oriented $n$-manifolds, $n>1$, admitting a regular value $s$ with preimage $q$; here $s$ has unique preimage $q$ of local degree $+1$, matching~\cite[Corollary~4.5]{Clivio2025v1} for simply connected $S^n$ with $\degmap f = +1$) and~\cite[Proposition~2.12]{Clivio2025v1}, the integral GH square commutes, and reducing modulo $2$ as in the proof of Proposition~\ref{prop:gh-naturality} yields $(\Omega f)^*(\alpha\gh\beta)=(\Omega f)^*\alpha\gh(\Omega f)^*\beta$ over $\Ftwo$. Proposition~\ref{prop:based-algebra} for $P=S^n$ then follows verbatim, because $(\Omega f)_*$ is a Pontryagin algebra isomorphism over $\Ftwo$ and $\Omega f$ commutes with the diagonal map $\Delta$.
 \end{proof}
+% scope-claim-end: paper-pinch-loop-proof
 
 \subsection{Local-coefficient Borel spectral sequence and proof of Theorem~\ref{thm:mod2}}\label{subsec:mod2-finish}
 Because $f$ has no homotopy inverse when odd torsion is present, we cannot invoke Lemma~\ref{lem:smooth-he}(c) to compare Borel cohomology directly via a homotopy equivalence. Instead, we compare the Borel fibrations using Serre spectral sequences with local coefficients.
 
+% scope-claim-begin: paper-mod-two-spheres-proof
 \begin{proof}[Proof of Theorem~\ref{thm:mod2}]
-Consider first the continuous evaluation fibration $\Omega_q^{C^0} M \to \Lambda^{C^0} M \xrightarrow{\ev_0} M$ and the map of fibrations induced by $f\colon (M,q)\to (S^n,s)$. Since $M$ and $S^n$ are simply connected, the $\Ftwo$-homology Serre spectral sequence has $E^2_{i,j}(X)=H_i(X;\Ftwo)\otimes_{\Ftwo} H_j(\Omega^{C^0} X;\Ftwo)$ ($X\in\{M,S^n\}$). By construction of $f$ and Lemma~\ref{lem:pinch-loop}(a), $f_*$ and $(\Omega f)_*$ are $\Ftwo$-isomorphisms in all degrees, so $f_\Lambda$ induces an isomorphism on $E^2$ and hence an isomorphism $(f_\Lambda)_*\colon H_*(\Lambda^{C^0} M;\Ftwo)\xrightarrow{\cong} H_*(\Lambda^{C^0} S^n;\Ftwo)$. Comparing with constant loops via the long exact sequence of the pair $(\Lambda^{C^0} X, X)$ and transferring to strong $H^1$ via the inclusions $(\Lambda X, X)\hookrightarrow (\Lambda^{C^0} X, X)$—each of which induces a homology isomorphism separately on $M$ and $S^n$ by the free-loop analogue of Lemma~\ref{lem:h1-c0-comparison} using uniform polygonalization on compact families, and which commute strictly with postcomposition $f_\Lambda$—shows that $(f_\Lambda)_*\colon H_*(\Lambda M,M;\Ftwo)\xrightarrow{\cong} H_*(\Lambda S^n,S^n;\Ftwo)$ is an isomorphism in every degree.
+Consider first the continuous evaluation fibration $\Omega_q^{C^0} M \to \Lambda^{C^0} M \xrightarrow{\ev_0} M$ and the map of fibrations induced by $f\colon (M,q)\to (S^n,s)$. Since $M$ and $S^n$ are simply connected, the $\Ftwo$-homology Serre spectral sequence has $E^2_{i,j}(X)=H_i(X;\Ftwo)\otimes_{\Ftwo} H_j(\Omega^{C^0} X;\Ftwo)$ ($X\in\{M,S^n\}$). By construction of $f$ and Lemma~\ref{lem:pinch-loop}(a), $f_*$ and $(\Omega f)_*$ are $\Ftwo$-isomorphisms in all degrees, so $f_\Lambda$ induces an isomorphism on $E^2$ and hence an isomorphism $(f_\Lambda)_*\colon H_*(\Lambda^{C^0} M;\Ftwo)\xrightarrow{\cong} H_*(\Lambda^{C^0} S^n;\Ftwo)$. The long exact sequence of $(\Lambda^{C^0} X,X)$ gives the comparison relative to constant loops. The inclusions $(\Lambda X, X)\hookrightarrow (\Lambda^{C^0} X, X)$ induce homology isomorphisms separately for $M$ and $S^n$ by the free-loop analogue of Lemma~\ref{lem:h1-c0-comparison}, using uniform polygonal approximation of compact families. These inclusions commute strictly with postcomposition $f_\Lambda$. It follows in strong $H^1$ that $(f_\Lambda)_*\colon H_*(\Lambda M,M;\Ftwo)\xrightarrow{\cong} H_*(\Lambda S^n,S^n;\Ftwo)$ is an isomorphism in every degree.
 
 Now let $\Gamma\in\{G,R\}$ with $G=O(2)$ and $R=\langle\rho\rangle$, using the same $EG$ restricted to $R$. Since postcomposition $f_\Lambda$ with the smooth map $f$ is continuous in the strong $H^1$ topology (by the same $H^1$ estimate as Lemma~\ref{lem:smooth-he}(a)) and strictly $O(2)$-equivariant, it induces maps of Borel fibrations over $\id_{B\Gamma}$:
 \[
@@ -834,10 +936,11 @@ commuting with $\res$, $\Ftwo[w_1,U]$-linearity, and $h_M = \ev_0^*(f^*\eta_{S^n
 
 On the target metric $(M,g)$, Lemma~\ref{lem:pinch-loop}(c) supplies Proposition~\ref{prop:gh-naturality} and Proposition~\ref{prop:based-algebra} for $P=S^n$. Because $M$ is closed, smooth, and simply connected, Section~\ref{sec:based-filling} and Proposition~\ref{prop:energy-hypotheses} apply verbatim on $(M,g)$, verifying~(H1) and~(H2) of Theorem~\ref{thm:cdz-criterion}. Applying Theorem~\ref{thm:cdz-criterion} completes the proof. (Observe that if $H_*(M;\Q)\cong H_*(S^n;\Q)$ but $H_*(M;\Z)$ has $2$-torsion, then $H_*(M;\Ftwo)\not\cong H_*(S^n;\Ftwo)$, so $f^*$ fails to be an $\Ftwo$-isomorphism at the very first step.)
 \end{proof}
+% scope-claim-end: paper-mod-two-spheres-proof
 
 \section*{AI assistance}
 
-During the preparation of this work, the author used an author-developed local implementation of the Proof Engine framework for AI-assisted mathematical research. The implementation operates through replaceable AI-agent and harness components; initial argument exploration and prototype verification used OpenAI Codex, and the unified Lean~4 formalization, self-contained exposition, independent linear-reader audits, and manuscript editing used Google Antigravity. The proof-development framework is described in \emph{Proof Engine Infrastructure}~\cite{LiProofEngine2026}, and the project-level research method is described in \emph{Proof Engine 2.0}~\cite{LiProofEngineTwo2026}. The author reviewed and edited the resulting material and assumes full responsibility for the definitions, statements, proofs, citations, code, and exposition.
+During the preparation of this work, the author used an author-developed local implementation of the Proof Engine framework for AI-assisted mathematical research. OpenAI Codex assisted with initial argument exploration and prototype verification. Google Antigravity assisted with the Lean~4 components, manuscript drafting, and internal review. The proof-development framework is described in \emph{Proof Engine Infrastructure}~\cite{LiProofEngine2026}, and the project-level research method is described in \emph{Proof Engine 2.0}~\cite{LiProofEngineTwo2026}. The author is responsible for the manuscript and accompanying code.
 
 \bibliographystyle{amsplain}
 \bibliography{references}
