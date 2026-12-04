@@ -4,7 +4,7 @@
 Generated from the strategy registry. This block is authoritative for current
 state; dated project notes and receipts below retain their historical scope.
 
-- `closed-geodesics-homotopy-crosses`: current research stage **working-paper**; formalization progress **partial**; public edition **not-public**; SSRN **not-recorded** (—).
+- `closed-geodesics-homotopy-crosses`: current research stage **paper-close**; formalization progress **partial**; public edition **partial**; SSRN **not-recorded** (—).
 
 See `RESEARCH_STATUS.json` for identifiers and next actions. Do not edit this block.
 <!-- AUTOGEN:research-state END -->
