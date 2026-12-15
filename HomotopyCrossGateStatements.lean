@@ -10,13 +10,11 @@ import HomotopyCrossDegreeCompensation
 import HomotopyCrossFreeLoopAndEquivariant
 
 /-!
-# Source-Locked Specifications for External Reference Gates (Zero Axioms)
+# RETIRED — historical specifications only
 
-This module contains **zero axioms** (`Prop` definitions only) and belongs
-to the `KERNEL_ONLY_MODULES` build slice. It specifies the six audited
-external theorems required to connect our Kernel-Only target-metric
-construction to the full geometric theorem on compact smooth homotopy CROSSes
-and simply connected mod-2 homology spheres:
+These propositions are excluded from the default library. They document the
+intended references of an invalid assembly, not verified translations of
+the cited theorems. See FORMALIZATION_BOUNDARY_REPORT.md.
 
 1. `ClivioCor45GhNaturalityStatement` (`RG-CLIVIO-2025V1-COR-4-5-GH-NATURALITY`)
 2. `CdzProp28TargetCutStatement` (`RG-CDZ-2026V2-PROP-2-8-CUT-OPERATORS`)
@@ -25,12 +23,7 @@ and simply connected mod-2 homology spheres:
 5. `CdzThm33GoodCoverBridgeStatement` (`RG-CDZ-2026V2-THM-3-3-GOOD-COVER-BRIDGE`)
 6. `CdzThm61FinitePrimeCriterionStatement` (`RG-CDZ-2026V2-THM-6-1-FINITE-PRIME-CRITERION`)
 
-**Explicit Gate Prohibition:** None of the gates below asserts uniform
-(degree-independent) filling on the target manifold, degree-0 unit recovery
-on the target, `c_r - t_r ≤ c_1` compensation, filtered Mayer–Vietoris
-induction on the target, equivariant pullback of `(W, W₀, w^{N_w}, U^{N_U}, X_{2j+1})`,
-or final infinitude of closed geodesics on the target. Those are all proved
-in our Kernel-Only modules.
+In particular the fourth proposition below is false on its stated domain.
 -/
 
 open Bundle Set Manifold CategoryTheory
@@ -246,12 +239,10 @@ def CdzProp28TargetCutStatement : Prop :=
     (∀ a b : d.CohP, d.f_pull (d.ghP a b) = d.ghM (d.f_pull a) (d.f_pull b)) →
     Nonempty (TargetCutInfrastructure K)
 
-/-- **Gate 4 (`RG-BMW-2026-GAFA-THM-4-1-FIXED-DEGREE-FILLING`)**:
-Block–Manin–Weinberger, *Geom. Funct. Anal.* (2026), DOI `10.1007/s00039-026-00752-2`
-(`arXiv:2505.16907v2` §4 Theorem 4.1(ii); CDZ Lemma 2.17) — **published & peer-reviewed**.
-For any closed smooth simply connected Riemannian manifold and **each fixed degree** `b`,
-every globally null-homologous `b`-cycle in `Ω^{<a}` admits a filling in `Ω^{<a + C_b}`
-for a degree-dependent constant `C_b > 0`. -/
+/-- RETIRED, false as written. The geometric theorem of Block–Manin–Weinberger
+(Theorem 4.1(ii), DOI 10.1007/s00039-026-00752-2) and CDZ Lemma 2.17 require
+actual based loops on a closed simply connected Riemannian manifold.
+The universal quantifier below is preserved only to document the error. -/
 def BmwThm41FixedDegreeFillingStatement : Prop :=
   ∀ (L : FilteredF2LoopComplex) (b : ℕ),
     ∃ Cb : ℝ, L.HasDegreeFillingBound b Cb

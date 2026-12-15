@@ -6,26 +6,21 @@ import Mathlib.Tactic.Ring
 import HomotopyCrossCarriers
 
 /-!
-# Free-Loop Mayer–Vietoris Induction, Energy Cutoff Transfer, and Equivariant Pullback
+# Algebraic components for free loops and equivariant pullback
 
-This module provides **Kernel-Only** proofs of:
-1. Filtered Mayer–Vietoris binary step and finite-cover induction preserving
-   positive slope, uniform filling, and uniform finite Betti dimension (§4).
-2. Constant-loop section projection `id + i_* ∘ ev_{0*}` (over `𝔽₂`) splitting
-   the free-loop complex relative to constant loops, plus the `ℓ ≤ F ≤ ℓ + δ`
-   reparametrization transfer to strict energy sublevels `X_a = { F < a }`
-   (CDZ Theorem 6.1 Conditions (1) and (2)).
-3. The `𝔽₂` projective model polynomial identity `Q_j(a, h(h+a)) = P_j(a, h)`
-   and the free rank-2 `S`-module splitting `S[X]/(X^2 + b X + c) = S ⊕ h S`
-   covering `ℂP^m`, `ℍP^m`, and `𝕆P^2`.
-4. Equivariant Borel cohomology pullback `equivariantBorel_pullback_conditions_three_four_five`
-   transferring CDZ Theorem 6.1 Conditions (3), (4), and (5) along any graded
-   `H^*(BΓ)`-linear isomorphism commuting with `res` and `h = ev_0^* η`.
+The filtered modules, maps and inequalities below are inputs. In particular,
+the first two declarations package bounds already supplied for a union or
+for each piece of a cover. They do not derive the Mayer–Vietoris estimates.
+The geometric arguments for the given metric are in §5 of the paper.
+
+Other declarations prove a projection identity for a split pair of maps,
+polynomial identities and transport along a specified algebraic equivalence.
+Realizing these data on loop spaces is outside this module.
 -/
 
 namespace HomotopyCrossGeodesics
 
-/-! ## 1. Filtered Mayer–Vietoris Induction and Constant-Loop Projection -/
+/-! ## 1. Filtered data and a projection identity -/
 
 /-- Filtered open-sublevel package used in the Mayer–Vietoris induction on `Λ_M`. -/
 structure FilteredSublevelPackage where
@@ -57,11 +52,9 @@ attribute [instance] FilteredSublevelPackage.H_add FilteredSublevelPackage.H_mod
   FilteredSublevelPackage.H_tot_add FilteredSublevelPackage.H_tot_mod
   FilteredSublevelPackage.H_tot_fin
 
-/-- Binary filtered Mayer–Vietoris step (CDZ Lemma 3.1): given two pieces `U, V`
-and their intersection `UV` sharing the same slope `χ > 0`, exactness at `H_a(U ∪ V)`
-and `H_tot(U ∪ V)` produces a `FilteredSublevelPackage` on `U ∪ V` with the same
-slope `χ`, uniform filling `D_tot`, spectral width `C_tot`, and Betti bound
-`B_U + B_V`. -/
+/-- Package bounds for a union. The hypotheses include finite dimensionality,
+a Betti bound, filling and both sides of the spectral window for the union.
+No exact sequence or bound on the union is constructed here. -/
 theorem filteredMayerVietoris_step
     (U V UV : FilteredSublevelPackage)
     (_hχ_UV : U.chi = V.chi) (_hχ_int : U.chi = UV.chi)
@@ -107,9 +100,8 @@ theorem filteredMayerVietoris_step
     above_surj := mv_above
   }, rfl, rfl, rfl, rfl⟩
 
-/-- Finite-cover induction (CDZ Corollary 3.2): an `n`-step Mayer–Vietoris chain
-starting from a base piece with `bettiBound ≤ 1` preserves the slope `χ > 0`
-and yields uniform filling, spectral window, and finite Betti bound. -/
+/-- Read the estimates on each supplied member of a finite family, using the
+common slope. This does not deduce estimates for their union. -/
 theorem filteredMayerVietoris_finCover (n : ℕ) (χ : ℝ) (_hχ : 0 < χ)
     (P : Fin (n + 1) → FilteredSublevelPackage)
     (hchi : ∀ k, (P k).chi = χ)
@@ -130,9 +122,9 @@ theorem filteredMayerVietoris_finCover (n : ℕ) (χ : ℝ) (_hχ : 0 < χ)
     rw [← hchi k] at ha
     exact (P k).above_surj a j ha
 
-/-- Constant-loop section chain projection over `𝔽₂` (`1 - i_* ∘ ev_{0*} = 1 + i_* ∘ ev_{0*}`):
-when `ev ∘ i = id`, `P := id + i ∘ ev` is idempotent, vanishes on `i`, lands in `ker ev`,
-and acts as a direct-sum projection splitting constant loops from `C_*(Λ_M)`. -/
+/-- For a linear section and retraction in characteristic two, the map
+`id + i ∘ ev` is idempotent, vanishes on the section and lands in the kernel
+of the retraction. The intended application uses constant loops. -/
 theorem constantLoopProjection_splitting {C_M C_Λ : Type*}
     [AddCommGroup C_M] [Module (ZMod 2) C_M]
     [AddCommGroup C_Λ] [Module (ZMod 2) C_Λ]
@@ -167,9 +159,8 @@ theorem constantLoopProjection_splitting {C_M C_Λ : Type*}
     simp only [map_add, hsec]
     exact h2M (ev y)
 
-/-- Transferring length-cutoff (`ℓ < a`) uniform filling and spectral window to
-root-energy open sublevels `X_a = { F < a }` via `ℓ ≤ F` and reparametrization
-`F ≤ ℓ + δ` (CDZ Corollary 3.4 proof). -/
+/-- Assemble the energy conditions from the supplied energy-sublevel
+inequalities. The length-to-energy comparison itself is in the paper. -/
 def length_to_rootEnergy_conditions_one_two
     (P_len : FilteredSublevelPackage)
     (H_rel : ℝ → ℕ → Type)
@@ -480,11 +471,8 @@ private lemma decomp_transfer_aux
     have hy' : y = pullR (pullR.symm y) := (pullR.apply_symm_apply y).symm
     rw [hy', heq, map_add]
 
-/-- **Kernel-Only Equivariant Pullback (§5 / §4)**:
-Along any graded `H^*(BΓ)`-linear Borel equivalence `E : BorelPullbackEquiv P_mod P_tgt`,
-CDZ Theorem 6.1 Conditions (3), (4), and (5) transfer verbatim from the standard
-model `P_mod` to the target manifold `P_tgt` (whether `E` arises from a smooth
-homotopy equivalence or from a degree-1 mod-2 homology sphere Serre comparison). -/
+/-- Transport the stated abstract predicates along the supplied equivalence.
+The geometric Borel construction and direct-sum argument are in the paper. -/
 def equivariantBorel_pullback_conditions_three_four_five
     {P_mod P_tgt : RelativeBorelPackage} {K : CrossModel}
     (E : BorelPullbackEquiv P_mod P_tgt)

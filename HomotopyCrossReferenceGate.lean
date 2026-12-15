@@ -1,26 +1,13 @@
 import HomotopyCrossGateStatements
 
 /-!
-# Reference-Gated Headline Endpoints for Closed Geodesics on Homotopy CROSSes
+# RETIRED — historical experiment only
 
-This module declares the **six audited external Reference Gates** matching
-the pure `Prop` specifications in `HomotopyCrossGateStatements.lean` and
-assembles them **exclusively through our Kernel-Only theorems** from:
-- `HomotopyCrossCriticalBands` (`criticalLevelAndThresholdBands`,
-  `critLevel_sub_threshold_le_c1`, `slope_pos_of_polygonal_bound`,
-  `basedSpectralWindow`);
-- `HomotopyCrossDegreeCompensation` (`ghProduct_pullback_mod2_of_integral_lift`,
-  `FilteredF2LoopComplex.rightCut_unit_recovery`,
-  `FilteredF2LoopComplex.uniformFilling_of_fixedDegreeBounds`);
-- `HomotopyCrossFreeLoopAndEquivariant` (`filteredMayerVietoris_finCover`,
-  `length_to_rootEnergy_conditions_one_two`,
-  `equivariantBorel_pullback_conditions_three_four_five`).
-
-**Explicit Gate Prohibition Check:** None of the six axioms assumes
-degree-independent uniform filling on the target manifold, degree-`0` unit
-recovery on the target, `c_r - t_r ≤ c_1` compensation, filtered Mayer–Vietoris
-on the target, equivariant pullback of `(W, W₀, w^{N_w}, U^{N_U}, X_{2j+1})`,
-or infinitude of prime closed geodesics directly from the homotopy hypothesis.
+Do not import this file to establish a geometric result. The six axioms
+below are historical assumptions. In particular, the fourth is false for
+arbitrary filtered complexes. The fifth and sixth lack the necessary
+geometric correspondence. See FORMALIZATION_BOUNDARY_REPORT.md.
+The default library excludes this file.
 -/
 
 open Bundle Set Manifold CategoryTheory
@@ -30,7 +17,7 @@ namespace HomotopyCrossReferenceGate
 
 open HomotopyCrossGeodesics
 
-/-! ## Audited External Reference Gates (6 Declared Axioms) -/
+/-! ## Historical assumptions and their intended sources -/
 
 /-- Gate 1 (`RG-CLIVIO-2025V1-COR-4-5-GH-NATURALITY`):
 Clivio, *Naturality of the Goresky–Hingston coproduct*, `arXiv:2510.23812v1`
@@ -48,9 +35,8 @@ Chen–Deng–Zhang `arXiv:2610.21054v2` (28 Nov 2026), §§2.1–2.2 Prop. 2.4 
 §2.4 Lemmas 2.13–2.15 & App. A (**unverified preprint**). -/
 axiom rg_cdz_prop28_target_cut : CdzProp28TargetCutStatement
 
-/-- Gate 4 (`RG-BMW-2026-GAFA-THM-4-1-FIXED-DEGREE-FILLING`):
-Block–Manin–Weinberger, *Geom. Funct. Anal.* (2026), DOI `10.1007/s00039-026-00752-2`
-(`arXiv:2505.16907v2` §4 Thm. 4.1(ii); CDZ Lemma 2.17) — **published & peer-reviewed**. -/
+/-- RETIRED. The abstract quantifier is too broad. Theorem 4.1(ii) of
+Block–Manin–Weinberger concerns geometric loop spaces only. -/
 axiom rg_bmw_thm41_fixed_degree_filling : BmwThm41FixedDegreeFillingStatement
 
 /-- Gate 5 (`RG-CDZ-2026V2-THM-3-3-GOOD-COVER-BRIDGE`):
@@ -63,15 +49,10 @@ Chen–Deng–Zhang `arXiv:2610.21054v2` (28 Nov 2026), §6 Thm. 6.1
 (**unverified preprint**). -/
 axiom rg_cdz_thm61_finite_prime_criterion : CdzThm61FinitePrimeCriterionStatement
 
-/-! ## Kernel-Only Assembly of CDZ Theorem 6.1 Hypotheses (1)–(5) -/
+/-! ## Retired assembly -/
 
-/-- Assemble all five hypotheses `(1)–(5)` of CDZ v2 Theorem 6.1 on `(M, g)`
-by combining the six external gates **exclusively** through our Kernel-Only
-theorems (`ghProduct_pullback_mod2_of_integral_lift`, `critLevel_sub_threshold_le_c1`,
-`criticalLevelAndThresholdBands`, `slope_pos_of_polygonal_bound`, `basedSpectralWindow`,
-`rightCut_unit_recovery`, `uniformFilling_of_fixedDegreeBounds`,
-`filteredMayerVietoris_finCover`, `length_to_rootEnergy_conditions_one_two`,
-and `equivariantBorel_pullback_conditions_three_four_five`). -/
+/-- This historical object depends on the invalid assumptions above.
+It does not establish the five geometric hypotheses for the given metric. -/
 noncomputable def cdzHypotheses_of_targetManifold_refGated
     (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
     [CompactSpace M] [ConnectedSpace M]
@@ -215,7 +196,7 @@ theorem infinitelyManyPrimeClosedGeodesics_of_targetHypothesis_refGated
   rg_cdz_thm61_finite_prime_criterion M K g
     ⟨cdzHypotheses_of_targetManifold_refGated M K g hHyp⟩
 
-/-! ## Headline Reference-Gated Geometric Endpoints -/
+/-! ## Historical endpoints without geometric proof status -/
 
 /-- **Unified CROSS Endpoint (`S^n`, `ℂP^m`, `ℍP^m`, `𝕆P^2`)**:
 Every closed smooth manifold `M` homotopy equivalent to `K.ModelSpace` carries
