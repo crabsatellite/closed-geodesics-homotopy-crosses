@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the paper using the reference below."
 title: "Infinitely Many Geometrically Distinct Closed Geodesics on Manifolds Homotopy Equivalent to Compact Rank-One Symmetric Spaces"
-version: "1.0.0"
+version: "1.0.1"
 url: https://github.com/crabsatellite/closed-geodesics-homotopy-crosses
 authors:
   - family-names: Li
@@ -12,4 +12,5 @@ preferred-citation:
   authors:
     - family-names: Li
       given-names: Alex Chengyu
-  url: https://github.com/crabsatellite/closed-geodesics-homotopy-crosses
+  doi: 10.5281/zenodo.24792128
+  url: https://doi.org/10.5281/zenodo.24792128

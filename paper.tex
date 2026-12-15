@@ -39,7 +39,7 @@
 
 \title[Closed Geodesics on Homotopy Rank-One Spaces]{Infinitely Many Geometrically Distinct Closed Geodesics on Manifolds Homotopy Equivalent to Compact Rank-One Symmetric Spaces}
 \author{Alex Chengyu Li}
-\date{December 2026}
+\date{Revised December 15, 2026}
 \subjclass[2020]{Primary 53C22; Secondary 58E10, 55P35, 57R55}
 \hypersetup{
   pdfauthor={Alex Chengyu Li},
@@ -236,7 +236,7 @@ Part~(b) is immediate from the pointwise formulas: $(f\circ(\gamma_1*\gamma_2))(
 % scope-claim-end: paper-smooth-he-proof
 
 \subsection{Comparison of \texorpdfstring{$H^1$}{H1} and \texorpdfstring{$C^0$}{C0} loop models and Clivio's naturality}\label{subsec:clivio}
-Let $(Y,g_Y)$ be a closed oriented Riemannian $n$-manifold with basepoint $y_0$ and constant loop $c=c_{y_0}$. Write $\mathcal L$ for its based loop space in either the strong $H^1$ or the $C^0$ topology. For $I=[0,1]$, put
+Let $(Y,g_Y)$ be a closed simply connected oriented Riemannian $n$-manifold with basepoint $y_0$ and constant loop $c=c_{y_0}$. Write $\mathcal L$ for its based loop space in either the strong $H^1$ or the $C^0$ topology. For $I=[0,1]$, put
 \[
  X=I\times\mathcal L,\qquad
  A=(\partial I\times\mathcal L)\cup(I\times\{c\}),\qquad
@@ -575,7 +575,7 @@ Let $d_0=\operatorname{diam}_g(M)$. There exists a metric constant $S_0>0$ depen
 \[
  C_b = 5d_0 + S_0 + (6d_0 + 2S_0)\binom{b+1}{2} + 1,
 \]
-every boundary $z\in C_b(\Omega_q^{<a} M;\Ftwo)$ ($a>0$) that is null-homologous in $\Omega_q M$ admits a filling chain $w\in C_{b+1}(\Omega_q^{<a+C_b} M;\Ftwo)$ with $\partial w = z$.
+every cycle $z\in C_b(\Omega_q^{<a} M;\Ftwo)$ ($a>0$) that bounds in the full based loop space $\Omega_q M$ admits a filling chain $w\in C_{b+1}(\Omega_q^{<a+C_b} M;\Ftwo)$ with $\partial w=z$.
 \end{proposition}
 % scope-claim-end: paper-fixed-degree-filling
 
@@ -583,7 +583,7 @@ every boundary $z\in C_b(\Omega_q^{<a} M;\Ftwo)$ ($a>0$) that is null-homologous
 \begin{proof}[Justification of hypotheses on $(M,g)$]
 Fix $0<\delta<1$. The length-preserving regularized reparametrization of~\cite[Lemma~2.13]{CDZ2026v2} moves any based $H^1$ loop of length at most $2d_0$ through based $H^1$ loops to a loop with Lipschitz constant at most $2d_0+\delta$. The closed family of all based loops with Lipschitz constant at most $2d_0+1$ is compact in the uniform topology by Arzel\`a--Ascoli. Each member of this family can be contracted through a strong-$H^1$ homotopy by polygonal approximation and simple connectivity. Join the loop to a polygonal approximation on a uniform grid by short-geodesic interpolation. A continuous based contraction of the polygonal loop has a compact image in the uniform loop space. Polygonalize this entire family on a sufficiently fine multiple of the first grid. This fixes the starting polygonal loop and the final constant loop and gives a strong-$H^1$ contraction with bounded length by continuity on the compact parameter interval. Every member sufficiently close in the uniform metric can be joined to that representative by pointwise short-geodesic interpolation. The interpolation is continuous in its parameter in strong $H^1$ for these two fixed loops, and its derivatives in the loop variable are uniformly bounded by a metric multiple of $2d_0+1$, because the short-geodesic interpolation map is smooth with bounded derivatives on a fixed compact neighborhood of the diagonal. Take a finite subcover of these uniform neighborhoods and the maximum of the bounds for their contractions and interpolations. This gives a common absolute length bound, hence an overshoot bound $S_0$.
 
-As noted in~\cite[Lemma~2.17]{CDZ2026v2}, the relative-disk skeleton-by-skeleton shortening proof of Block--Manin--Weinberger~\cite[Theorem~4.1(ii)]{BMW2026GAFA} (applied to filling chains of dimension $m_{\mathrm{BMW}}=b+1$) holds verbatim with $\Ftwo$ coefficients in the Lipschitz loop space; given a strong-$H^1$ cycle $z$ in $\Omega_q^{<a} M$ and a global filling $\widehat z$ in $\Omega_q M$, applying polygonalization $P_N$ simultaneously to $z$ and $\widehat z$ (preserving length $<a$), applying the Lipschitz filling to $P_N z$, then applying $P_{N'}$ for a sufficiently fine multiple $N'$ of $N$ (which fixes $P_N z = \partial(\text{filling})$ and produces a strong-$H^1$ chain without increasing length), and finally attaching the length-bounded $H^1$-prism from $z$ to $P_N z$~\cite[Lemma~2.14]{CDZ2026v2} yields a strong-$H^1$ filling $w$ in $\Omega_q^{<a+C_b} M$ (the final $+1$ absorbs the strict-sublevel and prism margins).
+As explained in~\cite[Lemma~2.17]{CDZ2026v2}, the shortening argument of Block--Manin--Weinberger~\cite[Theorem~4.1(ii)]{BMW2026GAFA} applies over $\Ftwo$ to Lipschitz loops, with filling dimension $m_{\mathrm{BMW}}=b+1$. Choose a global filling $\widehat z$ of $z$ in $\Omega_q M$. Only $z$ is required to lie below $a$. For sufficiently large $N$, polygonalization gives $\partial P_N\widehat z=P_N z$ and keeps $P_N z$ below $a$. Thus $P_N z$ bounds among Lipschitz loops. The fixed-degree estimate gives a Lipschitz-loop filling below $a+C_b$, where the final $+1$ in $C_b$ allows a strict inequality. Polygonalize this filling on a sufficiently fine multiple $N'$ of $N$. This fixes its boundary $P_N z$ and gives a strong-$H^1$ chain without increasing lengths. Adding the prism from $z$ to $P_N z$, supported below $a$ by~\cite[Lemma~2.14]{CDZ2026v2}, gives the required $w$.
 \end{proof}
 % scope-claim-end: paper-fixed-degree-filling-proof
 
@@ -824,7 +824,7 @@ The accompanying Lean~4 code is available at
 \end{center}
 It checks several components with Lean's standard foundational axioms. These include the scalar Fekete estimates for sequences satisfying the stated critical-level and threshold inequalities, model degree identities, and algebraic unit recovery and filling implications given abstract chain and cut data. Further declarations check an abstract reduction-of-coefficients identity and algebraic transport under specified equivalences. The code supplies no geometric realization of these chain and equivariant data for the manifold in Theorem~\ref{thm:main}.
 
-The repository also retains an experimental assembly with six additional axioms. Its fixed-degree filling axiom is stated for arbitrary abstract filtered complexes, beyond the geometric hypotheses of the cited theorem. Its finite-prime axiom uses an abstract criteria package without identifying it with the actual filtered loop-space homology and Borel cohomology of the metric. Consequently the assembly and its kernel replay provide no reference-gated verification of Theorem~\ref{thm:main} or Appendix~\ref{app:mod2}. The repository's formalization boundary report specifies the checked declarations and their hypotheses.
+An earlier experimental Lean argument used six additional axioms. One asserted a fixed-degree filling bound for arbitrary filtered complexes. That assertion is false in this generality. Proposition~\ref{prop:bmw} uses the geometric estimate for based loops on a closed simply connected Riemannian manifold. The experimental argument also lacked an identification of its abstract data with the filtered homology and Borel cohomology of the given metric. It has been retired. The geometric conclusions of Theorem~\ref{thm:main} and Appendix~\ref{app:mod2} remain paper proofs. The repository documents the scope of each checked component.
 
 \appendix
 
@@ -940,9 +940,11 @@ On the target metric $(M,g)$, Lemma~\ref{lem:pinch-loop}(c) supplies Proposition
 
 \section*{AI assistance}
 
-During the preparation of this work, the author used an author-developed local implementation of the Proof Engine framework for AI-assisted mathematical research. OpenAI Codex assisted with initial argument exploration and prototype verification. Google Antigravity assisted with the Lean~4 components, manuscript drafting, and internal review. The proof-development framework is described in \emph{Proof Engine Infrastructure}~\cite{LiProofEngine2026}, and the project-level research method is described in \emph{Proof Engine 2.0}~\cite{LiProofEngineTwo2026}. The author is responsible for the manuscript and accompanying code.
+During the preparation of this work, the author used an author-developed local implementation of the Proof Engine framework for AI-assisted mathematical research. OpenAI Codex assisted with initial argument exploration, prototype verification and revision. Google Antigravity assisted with the Lean~4 components, manuscript drafting, and internal review. The proof-development framework is described in \emph{Proof Engine Infrastructure}~\cite{LiProofEngine2026}, and the project-level research method is described in \emph{Proof Engine 2.0}~\cite{LiProofEngineTwo2026}. The AI agents and their execution environments are replaceable components of this implementation. The author takes responsibility for the definitions, statements, proofs, citations, code and exposition.
 
 \bibliographystyle{amsplain}
 \bibliography{references}
+
+\par\smallskip\noindent{\footnotesize First publicly available on 4 December 2026. Paper archive: \href{https://doi.org/10.5281/zenodo.24792128}{doi:10.5281/zenodo.24792128}.}
 
 \end{document}

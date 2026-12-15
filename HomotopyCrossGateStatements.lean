@@ -108,8 +108,8 @@ structure TargetCutInfrastructure (K : CrossModel) where
         L.one)
       (c 1 + κ + 2 * ε)
 
-/-- Good-cover free-loop bridge data produced on `(M, g)` by CDZ v2 Theorem 3.3
-from based-loop uniform filling `D_ell` and the two-column spectral window `(χ, C_based)`. -/
+/-- Retired abstract inputs intended to model CDZ Theorem 3.3.
+The energy inequalities are fields of this structure, not its consequences. -/
 structure GoodCoverFreeLoopBridge (K : CrossModel) (D_ell χ C_based : ℝ) where
   coverLen : ℕ
   pieces : Fin (coverLen + 1) → FilteredSublevelPackage
@@ -250,10 +250,10 @@ def BmwThm41FixedDegreeFillingStatement : Prop :=
 /-- **Gate 5 (`RG-CDZ-2026V2-THM-3-3-GOOD-COVER-BRIDGE`)**:
 Chen–Deng–Zhang `arXiv:2610.21054v2` (28 Nov 2026), §3 Theorem 3.3 & Corollary 3.4
 (unverified preprint).
-Given a closed smooth Riemannian manifold `(M, g)` whose based-loop complex satisfies
-uniform filling `D_ell` and a two-column spectral window `(χ, C_based)`, a finite
-strong-convex good cover transfers these bounds to local pieces `ev_0^{-1} V` and
-sublevel projections ready for Mayer–Vietoris and `F = √E` reparametrization. -/
+RETIRED. This predicate takes numerical bounds with sign constraints.
+It never requires the geometric estimates that those bounds should satisfy.
+The energy-sublevel inequalities enter as fields of the supplied bridge.
+This is insufficient for the intended based-to-free comparison. -/
 def CdzThm33GoodCoverBridgeStatement : Prop :=
   ∀ (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
     [CompactSpace M] [ConnectedSpace M]
@@ -268,9 +268,9 @@ def CdzThm33GoodCoverBridgeStatement : Prop :=
 
 /-- **Gate 6 (`RG-CDZ-2026V2-THM-6-1-FINITE-PRIME-CRITERION`)**:
 Chen–Deng–Zhang `arXiv:2610.21054v2` (28 Nov 2026), §6 Theorem 6.1 (unverified preprint).
-Any closed smooth Riemannian manifold `(M, g)` of dimension `≥ 2` satisfying the
-five filtered-energy and equivariant Borel hypotheses `(1)–(5)` has infinitely many
-geometrically distinct prime closed `g`-geodesics. -/
+RETIRED. CDZ requires the actual filtered homology and equivariant groups
+of the same metric. The package quantified below does not identify these
+data with the geometric objects of the manifold in its conclusion. -/
 def CdzThm61FinitePrimeCriterionStatement : Prop :=
   ∀ (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
     [CompactSpace M] [ConnectedSpace M]

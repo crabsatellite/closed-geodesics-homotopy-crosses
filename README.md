@@ -17,6 +17,12 @@ Alex Chengyu Li's manuscript gives an affirmative answer to Question 1 in Sectio
 
 The proof transports the unfiltered loop-space structures and obtains the needed length and energy estimates in the prescribed metric on the target manifold. Its main inputs are Clivio's based Goresky–Hingston coproduct naturality, the fixed-degree filling theorem of Block, Manin, and Weinberger, and Chen–Deng–Zhang's cut constructions and finite-prime criterion. Appendix A gives an alternative proof for simply connected mod-2 homology spheres and discusses prior results for that class. [Clivio, arXiv:2510.23812v1](https://arxiv.org/abs/2510.23812v1) · [Block–Manin–Weinberger, GAFA](https://doi.org/10.1007/s00039-026-00752-2) · [Chen–Deng–Zhang, arXiv:2610.21054v2](https://arxiv.org/abs/2610.21054v2)
 
+## Revision of 15 December 2026 · v1.0.1
+
+[Paper archive](https://doi.org/10.5281/zenodo.24792128) · [First public version](https://github.com/crabsatellite/closed-geodesics-homotopy-crosses/tree/220b601cd96d614d949c577c22b925ae3fa1d24c)
+
+Proposition 4.6 now explicitly requires a cycle supported below the length threshold that bounds in the full based loop space. The proof separates the unrestricted initial filling from the controlled filling it constructs. Section 6.2 and the Lean comments clarify the limits of the checked components. The statements of Theorem 1.1 and Appendix A are unchanged.
+
 ## Lean 4 components
 
 The code checks scalar Fekete bounds, degree and polynomial identities, and algebraic implications with specified abstract chain or comparison data. See the boundary report for the assumptions of those declarations. The toolchain is Lean v4.34.1 and Mathlib revision d13f23b723b8a846827a245b89c10fc7d3f11612. [Formalization boundary report](FORMALIZATION_BOUNDARY_REPORT.md)

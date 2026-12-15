@@ -20,7 +20,7 @@ open HomotopyCrossGeodesics
 /-! ## Historical assumptions and their intended sources -/
 
 /-- Gate 1 (`RG-CLIVIO-2025V1-COR-4-5-GH-NATURALITY`):
-Clivio, *Naturality of the Goresky–Hingston coproduct*, `arXiv:2510.23812v1`
+Clivio, *The Goresky–Hingston Coproduct on Based Loop Spaces*, `arXiv:2510.23812v1`
 (October 2025), Prop. 2.12 & Cor. 4.3–4.5 (**unverified preprint**). -/
 axiom rg_clivio_cor45_gh_naturality : ClivioCor45GhNaturalityStatement
 
@@ -107,8 +107,8 @@ noncomputable def cdzHypotheses_of_targetManifold_refGated
   let χ : ℝ := μ / K.nu
   let C_based : ℝ := max 0 (infra.c 1) + infra.κ + infra.cu + χ * K.e
   have hC_based_nonneg : 0 ≤ C_based := hWin.1
-  -- Step 5: BMW fixed-degree filling bounds (for `b < K.nu`) + Kernel-Only unit recovery
-  -- + Kernel-Only degree-independent filling `D_ell` (Lemma 2.16 & Prop 2.18).
+  -- Step 5 (retired): the premise used for fixed-degree filling is false in general.
+  -- The conditional algebraic implications cannot repair this premise.
   let C : ℕ → ℝ := fun b => Classical.choose (rg_bmw_thm41_fixed_degree_filling infra.L b)
   have hC : ∀ b < K.nu, infra.L.HasDegreeFillingBound b (C b) := fun b _ =>
     Classical.choose_spec (rg_bmw_thm41_fixed_degree_filling infra.L b)
@@ -154,7 +154,7 @@ noncomputable def cdzHypotheses_of_targetManifold_refGated
   let hne : (Finset.range K.nu).Nonempty := ⟨0, Finset.mem_range.mpr K.nu_pos⟩
   let D_ell : ℝ := max 0 (infra.c 1) + infra.κ + (Finset.range K.nu).sup' hne C + 1
   have hD_ell_pos : 0 < D_ell := hUnif.1
-  -- Step 6: Good-cover free-loop bridge + Kernel-Only Mayer–Vietoris & energy transfer (1)–(2).
+  -- Step 6 (retired): only positivity is passed on. The bridge already supplies the energy bounds.
   have hGC : Nonempty (GoodCoverFreeLoopBridge K D_ell χ C_based) :=
     rg_cdz_thm33_good_cover_bridge M K g D_ell χ C_based hD_ell_pos hχ_pos hC_based_nonneg hHyp
   let gc : GoodCoverFreeLoopBridge K D_ell χ C_based := Classical.choice hGC
@@ -166,7 +166,7 @@ noncomputable def cdzHypotheses_of_targetManifold_refGated
       gc.h_fill_E
       (fun a j ha => gc.h_below_E a j (by rwa [hchi0] at ha))
       (fun a j ha => gc.h_above_E a j (by rwa [hchi0] at ha))
-  -- Step 7: Model Borel decomposition + Kernel-Only equivariant pullback (3)–(5).
+  -- Step 7 (retired): abstract transport without the required geometric identification.
   have hBorelEx := rg_cdz_model_cohomology_and_borel M K hHyp
   let P_mod : RelativeBorelPackage := Classical.choose hBorelEx
   have hBorelEx1 := Classical.choose_spec hBorelEx
